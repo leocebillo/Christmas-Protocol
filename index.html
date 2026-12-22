@@ -26,12 +26,15 @@
     <section id="intro" class="screen intro-screen hidden">
       <div class="stars"></div>
       <div class="dialogue-stage">
-        <div class="pixel-jarvis character" aria-label="Pixel Jarvis">
-          <div class="bot-antenna"></div><div class="bot-head"><i></i><i></i><b></b></div>
-          <div class="bot-body"><span></span></div>
+        <div class="jarvis-hud character" aria-label="JARVIS holographic interface">
+          <div class="hud-orbit orbit-a"></div><div class="hud-orbit orbit-b"></div>
+          <div class="hud-orbit orbit-c"></div><div class="hud-sweep"></div>
+          <div class="hud-core"><span>J</span><i>AI ONLINE</i></div>
+          <div class="hud-ticks"></div><div class="hud-data data-top">SYSTEM<br>INTEGRITY <b>98.7%</b></div>
+          <div class="hud-data data-bottom">HOLIDAY<br>PROTOCOL <b>STANDBY</b></div>
         </div>
         <div class="speech" id="speech"><span class="speaker">JARVIS</span><p id="dialogue-text"></p><button id="next-line" class="text-button">CONTINUE <span>▶</span></button></div>
-        <div class="pixel-leo character hidden" id="leo-avatar"><div class="hair"></div><div class="face"></div><div class="hoodie"></div></div>
+        <div class="pixel-leo character hidden" id="leo-avatar"><img src="assets/leo.png" alt="Leo in pixel-art form"></div>
       </div>
       <div class="intro-bottom"><span>CONNECTION: PRIVATE</span><span>PRESS CONTINUE TO PROCEED</span></div>
     </section>
@@ -39,9 +42,9 @@
     <section id="world" class="screen world-screen hidden">
       <header class="hud">
         <div class="brand"><span class="brand-mark">✦</span><div><b>OPERATION CHRISTMAS</b><small>PERSONAL HOLIDAY EXPERIENCE</small></div></div>
-        <div class="countdown"><small>CHRISTMAS ARRIVES IN</small><div class="time-grid"><span><b id="days">00</b><i>DAYS</i></span><span><b id="hours">00</b><i>HRS</i></span><span><b id="minutes">00</b><i>MIN</i></span><span><b id="seconds">00</b><i>SEC</i></span></div></div>
+        <div class="countdown"><button id="music-toggle" class="music-toggle" aria-pressed="false">♫ SOUND OFF</button><small>CHRISTMAS ARRIVES IN</small><div class="time-grid"><span><b id="days">00</b><i>DAYS</i></span><span><b id="hours">00</b><i>HRS</i></span><span><b id="minutes">00</b><i>MIN</i></span><span><b id="seconds">00</b><i>SEC</i></span></div></div>
       </header>
-      <div class="world-heading"><p class="eyebrow">A LITTLE WORLD, MADE WITH YOU IN MIND</p><h1>For <em id="recipient-title">you</em><span> ✧</span></h1><p>Take your time. There are little pieces of us tucked in the snow.</p></div>
+      <div class="world-heading"><p class="eyebrow">A LITTLE WORLD, MADE WITH YOU IN MIND</p><h1>For someone <em id="recipient-title">special</em><span> ✧</span></h1><p>Take your time. There are little pieces of us tucked in the snow.</p></div>
       <div class="scene" id="scene">
         <div class="moon"></div><div class="aurora"></div>
         <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>

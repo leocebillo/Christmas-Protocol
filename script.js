@@ -1,13 +1,10 @@
 /*
-  OPERATION CHRISTMAS
-  Share separate links:
-    https://YOUR-USERNAME.github.io/YOUR-REPO/?for=roz
-    https://YOUR-USERNAME.github.io/YOUR-REPO/?for=riah
-
-  Edit the copy in the RECIPIENTS object below to personalize each edition.
+  OPERATION CHRISTMAS — FIRST EDITION
+  The visible recipient name is intentionally blank.
+  This edition currently contains the first set of memories.
+  A second repository will use its own memories and letter.
 */
-const RECIPIENTS = {
-  roz: {
+const person = {
     displayName: "Roz",
     memories: [
       ["High Rise Rush", "That one call when we played High Rise Rush, even though I told you I don't really play new games. Somehow it became one of those games I'd open just to pass time — and I'd end up thinking of you."],
@@ -15,33 +12,25 @@ const RECIPIENTS = {
       ["A feeling I hadn't met before", "Even in the middle of ordinary texts, you made me feel something I hadn't felt in a long time — and something completely new. I don't think you realize how much that means."]
     ],
     letter: "I wanted to make you a little place you could visit and find pieces of the moments that stayed with me. Some memories are big, some are just us playing a random game or talking. But the small ones count too. I'm really glad our paths crossed. — Leo"
-  },
-  riah: {
-    displayName: "Riah",
-    memories: [
-      ["“Don't leave me”", "Our first Demonology session. Both of us getting spooked while we were on the phone, and then you randomly saying “don't leave me.” And what did I do? Ran away and closed the door behind me. In your face. A truly heroic response from me."],
-      ["A different kind of close", "There were moments when we'd spend time together and I realized you were entirely different from anyone else. I found myself wanting more of your time, more of your presence, more of you. You became someone I kept craving to be close to."],
-      ["One more random game", "All those times we'd find some random game just because we wanted to spend time together on call. And then we'd get completely hooked — Fish a FNAF included. The game almost didn't matter. It was getting to play it with you."]
-    ],
-    letter: "I don't think I could fit everything I feel into one little page, but I wanted to make you something that holds a few pieces of it. I love the way even a random game or an ordinary call can become a memory with you. You're different to me, Riah. And I'm really happy I got to know you. — Leo"
-  }
-};
+  };
 
-const params = new URLSearchParams(location.search);
-const recipientKey = (params.get("for") || "roz").toLowerCase();
-const person = RECIPIENTS[recipientKey] || RECIPIENTS.roz;
-document.title = `Operation Christmas — For ${person.displayName}`;
-document.getElementById("recipient-title").textContent = person.displayName;
+
+document.title = "Operation Christmas";
 
 const screens = ["boot","intro","world"];
 const show = id => screens.forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
 const bootLines = [
-  "INITIALIZING J.A.R.V.I.S. HOLIDAY SUBSYSTEM...",
-  "Checking snow levels............. OK",
-  "Warming up the Christmas lights... OK",
-  "Searching memory archives........ FOUND",
-  "<span class='warning'>WARNING: sentimental content detected.</span>",
-  "Preparing a very special report..."
+  "POWERING J.A.R.V.I.S. CORE...",
+  "Establishing holographic projection link... CONNECTED",
+  "Calibrating environmental sensors........ OK",
+  "Mapping local atmospheric conditions..... SNOW DETECTED",
+  "Loading seasonal subroutines.............",
+  "Christmas lights controller.............. ONLINE",
+  "Encrypted memory archive................. UNLOCKED",
+  "<span class='warning'>NOTICE: unusual emotional activity detected.</span>",
+  "Cross-referencing sentimental anomalies..",
+  "Preparing personal report................ READY",
+  "Awaiting operator authorization..."
 ];
 let bootIndex = 0;
 function bootNext(){
@@ -49,10 +38,10 @@ function bootNext(){
     const p = document.createElement("p"); p.innerHTML = "> " + bootLines[bootIndex++];
     document.getElementById("boot-lines").appendChild(p);
     document.getElementById("progress-fill").style.width = `${bootIndex/bootLines.length*100}%`;
-    setTimeout(bootNext, 430);
-  } else setTimeout(()=>{show("intro"); renderDialogue();},650);
+    setTimeout(bootNext, 720 + (bootIndex % 3) * 170);
+  } else setTimeout(()=>{show("intro"); renderDialogue();},1450);
 }
-setTimeout(bootNext,500);
+setTimeout(bootNext,1100);
 
 const dialogue = [
   {who:"JARVIS",text:"Good evening. I have prepared your Christmas report. Several important developments require your attention."},
@@ -70,7 +59,7 @@ function renderDialogue(){
   const line = dialogue[dialogueIndex];
   const isLeo = line.who === "LEO";
   document.getElementById("leo-avatar").classList.toggle("hidden",!isLeo);
-  document.querySelector(".pixel-jarvis").style.opacity = isLeo ? ".55" : "1";
+  document.querySelector(".jarvis-hud").classList.toggle("hud-dim",isLeo);
   document.querySelector(".speaker").textContent = line.who;
   const target = document.getElementById("dialogue-text");
   target.textContent = ""; let i=0;
@@ -84,9 +73,17 @@ document.getElementById("next-line").addEventListener("click",()=>{
   renderDialogue();
 });
 function revealWorld(){
-  show("world");
-  document.getElementById("scene").animate([{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"scale(1)"}],{duration:1200,easing:"ease-out"});
-  startSnow();
+  document.getElementById("intro").classList.add("protocol-shutdown");
+  setTimeout(()=>{
+    show("world");
+    document.getElementById("world").classList.add("world-awakening");
+    document.getElementById("scene").animate(
+      [{opacity:0,transform:"scale(.82) translateY(24px)",filter:"blur(12px)"},
+       {opacity:1,transform:"scale(1) translateY(0)",filter:"blur(0)"}],
+      {duration:2100,easing:"cubic-bezier(.16,1,.3,1)"});
+    startSnow();
+    setTimeout(()=>document.getElementById("world").classList.remove("world-awakening"),2400);
+  },900);
 }
 function startSnow(){
   const scene=document.getElementById("scene");

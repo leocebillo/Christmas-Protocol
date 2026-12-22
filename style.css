@@ -15,3 +15,34 @@
 .music-toggle{border:1px solid #9de9df66;background:#102638a8;color:#bdece3;padding:6px 9px;border-radius:3px;font:8px "DM Mono",monospace;letter-spacing:1px;cursor:pointer;margin-bottom:6px}
 .music-toggle[aria-pressed="true"]{background:#b8e9d51c;border-color:#a9f0d1}
 @media(max-width:600px){.pixel-jarvis img{width:145px;height:190px}.pixel-leo img{width:110px;height:190px}.character{flex-basis:80px}}
+
+/* JARVIS holographic HUD */
+.dialogue-stage{width:min(1050px,94vw);gap:clamp(14px,3vw,42px)}
+.jarvis-hud{flex:0 0 clamp(190px,28vw,310px);height:clamp(220px,34vw,330px);position:relative;display:grid;place-items:center;color:#6cf4f0;filter:drop-shadow(0 0 18px #45dce955);transition:opacity .4s,filter .4s}
+.jarvis-hud:before{content:"";position:absolute;inset:5%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#68f4ed 0deg 1deg,transparent 1deg 8deg);mask:radial-gradient(circle,transparent 58%,#000 59% 60%,transparent 61%);opacity:.45;animation:rotateHud 42s linear infinite}
+.hud-orbit{position:absolute;border:1px solid #62e9e8a8;border-radius:50%;box-shadow:0 0 14px #3de8e844,inset 0 0 12px #3de8e822}
+.orbit-a{width:76%;height:76%;border-style:dashed;animation:rotateHud 24s linear infinite}
+.orbit-b{width:58%;height:58%;border-width:2px;border-left-color:transparent;border-right-color:transparent;animation:rotateHud 13s linear infinite reverse}
+.orbit-c{width:42%;height:42%;border-color:#9cfff1aa;animation:pulseHud 2.8s ease-in-out infinite}
+.hud-sweep{position:absolute;width:76%;height:76%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 275deg,#6ffaf044 310deg,#6ffaf0aa 330deg,transparent 345deg);mask:radial-gradient(circle,transparent 56%,#000 57% 58%,transparent 59%);animation:rotateHud 7s linear infinite}
+.hud-core{width:25%;height:25%;border:1px solid #9afff2;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#7ffff02b,#0a263b 72%);box-shadow:0 0 28px #56fff088,inset 0 0 20px #56fff044;z-index:1}
+.hud-core span{font:clamp(25px,4vw,42px) "DM Mono",monospace;text-shadow:0 0 16px #a4fff6}
+.hud-core i{font:6px "DM Mono",monospace;letter-spacing:1px;font-style:normal}
+.hud-ticks{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#72f5e8 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(circle,transparent 68%,#000 69% 70%,transparent 71%);opacity:.55}
+.hud-data{position:absolute;font:7px/1.7 "DM Mono",monospace;letter-spacing:1px;color:#72dcd8;text-shadow:0 0 7px #4fe9e4}
+.hud-data b{color:#c0fff4;font-weight:500}.data-top{top:8%;right:-1%;text-align:right}.data-bottom{bottom:7%;left:0}
+.hud-dim{opacity:.32;filter:drop-shadow(0 0 5px #45dce9)}
+@keyframes rotateHud{to{transform:rotate(360deg)}}@keyframes pulseHud{50%{transform:scale(1.08);opacity:.55}}
+.pixel-leo{flex:0 0 clamp(120px,17vw,170px);height:270px;align-self:flex-end;transform:translateY(14px);display:flex;align-items:flex-end;justify-content:center}
+.pixel-leo img{height:100%;width:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 12px 15px #0009)}
+.speech{border:1px solid #a7d9d4;box-shadow:0 0 30px #6be9e31c,8px 8px 0 #0005}
+.speaker{color:#197f83}
+.boot-lines{min-height:205px}
+.boot-screen{transition:opacity .85s,filter .85s}
+.music-toggle{display:block;border:1px solid #9de9df66;background:#102638a8;color:#bdece3;padding:6px 9px;border-radius:3px;font:8px "DM Mono",monospace;letter-spacing:1px;cursor:pointer;margin:0 0 7px auto}
+.music-toggle[aria-pressed="true"]{background:#b8e9d51c;border-color:#a9f0d1}
+.world-awakening .hud,.world-awakening .world-heading{animation:worldLift 1.5s both}
+@keyframes worldLift{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.protocol-shutdown{animation:shutdown .9s ease-in forwards}
+@keyframes shutdown{to{opacity:0;filter:brightness(4) blur(14px);transform:scale(1.04)}}
+@media(max-width:650px){.dialogue-stage{width:96vw;gap:5px;min-height:440px}.jarvis-hud{flex-basis:118px;height:180px;margin-left:-8px}.hud-data{font-size:5px}.hud-core i{font-size:4px}.pixel-leo{flex-basis:92px;height:205px;margin-right:-8px}.speech{padding:18px 14px;min-height:225px}.speech p{font-size:12px;min-height:135px}}
