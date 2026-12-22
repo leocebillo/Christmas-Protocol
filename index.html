@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09111f">
+  <title>Operation Christmas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main id="app">
+    <section id="boot" class="screen boot-screen">
+      <div class="terminal">
+        <div class="terminal-top"><span></span><span></span><span></span><b>J.A.R.V.I.S. // HOLIDAY SUBSYSTEM</b></div>
+        <div class="terminal-body">
+          <p class="eyebrow">SECURE CONNECTION ESTABLISHED</p>
+          <div id="boot-lines" class="boot-lines" aria-live="polite"></div>
+          <div class="progress"><i id="progress-fill"></i></div>
+          <p class="tiny">PLEASE DO NOT POWER OFF THE CHRISTMAS SPIRIT</p>
+        </div>
+      </div>
+      <div class="boot-footer">A VERY UNOFFICIAL CHRISTMAS PROTOCOL <span>v.25.12</span></div>
+    </section>
+
+    <section id="intro" class="screen intro-screen hidden">
+      <div class="stars"></div>
+      <div class="dialogue-stage">
+        <div class="pixel-jarvis character" aria-label="Pixel Jarvis">
+          <div class="bot-antenna"></div><div class="bot-head"><i></i><i></i><b></b></div>
+          <div class="bot-body"><span></span></div>
+        </div>
+        <div class="speech" id="speech"><span class="speaker">JARVIS</span><p id="dialogue-text"></p><button id="next-line" class="text-button">CONTINUE <span>▶</span></button></div>
+        <div class="pixel-leo character hidden" id="leo-avatar"><div class="hair"></div><div class="face"></div><div class="hoodie"></div></div>
+      </div>
+      <div class="intro-bottom"><span>CONNECTION: PRIVATE</span><span>PRESS CONTINUE TO PROCEED</span></div>
+    </section>
+
+    <section id="world" class="screen world-screen hidden">
+      <header class="hud">
+        <div class="brand"><span class="brand-mark">✦</span><div><b>OPERATION CHRISTMAS</b><small>PERSONAL HOLIDAY EXPERIENCE</small></div></div>
+        <div class="countdown"><small>CHRISTMAS ARRIVES IN</small><div class="time-grid"><span><b id="days">00</b><i>DAYS</i></span><span><b id="hours">00</b><i>HRS</i></span><span><b id="minutes">00</b><i>MIN</i></span><span><b id="seconds">00</b><i>SEC</i></span></div></div>
+      </header>
+      <div class="world-heading"><p class="eyebrow">A LITTLE WORLD, MADE WITH YOU IN MIND</p><h1>For <em id="recipient-title">you</em><span> ✧</span></h1><p>Take your time. There are little pieces of us tucked in the snow.</p></div>
+      <div class="scene" id="scene">
+        <div class="moon"></div><div class="aurora"></div>
+        <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="tree-glow"></div>
+        <div class="tree"><div class="tree-star">✦</div><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="trunk"></div><div class="ornament o1"></div><div class="ornament o2"></div><div class="ornament o3"></div><div class="ornament o4"></div><div class="lights"></div></div>
+        <div class="snow-ground"></div>
+        <button class="gift gift-one" data-gift="memory" aria-label="Open the memory present"><span class="gift-box">🎁</span><small>MEMORIES</small></button>
+        <button class="gift gift-two" data-gift="game" aria-label="Open the little game present"><span class="gift-box">🎁</span><small>OUR LITTLE THINGS</small></button>
+        <button class="gift gift-three" data-gift="letter" aria-label="Open the letter present"><span class="gift-box">🎁</span><small>A NOTE FOR YOU</small></button>
+        <button class="gift gift-final" data-gift="final" aria-label="Open the ultimate present"><span class="gift-box">🎁</span><small>THE LAST PRESENT</small><i id="lock-label">LOCKED UNTIL CHRISTMAS</i></button>
+        <div class="scene-caption">✧ THE CHRISTMAS CORNER ✧</div>
+      </div>
+      <footer class="world-footer"><span>MADE WITH CARE BY LEO</span><span>✦ &nbsp; EVERY PRESENT HOLDS A LITTLE SOMETHING</span></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal">
+    <article class="modal-card">
+      <button class="close-modal" id="close-modal" aria-label="Close">×</button>
+      <p class="eyebrow" id="modal-kicker">A LITTLE SOMETHING</p>
+      <h2 id="modal-title">A memory</h2>
+      <div id="modal-content" class="modal-content"></div>
+      <button id="modal-next" class="primary-button">KEEP EXPLORING ✦</button>
+    </article>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
