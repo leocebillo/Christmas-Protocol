@@ -78,6 +78,7 @@ function renderDialogue(){
   document.getElementById("next-line").textContent = dialogueIndex === dialogue.length-1 ? "INITIATE ✦" : "CONTINUE ▶";
 }
 document.getElementById("next-line").addEventListener("click",()=>{
+  playUiSound("tap");
   dialogueIndex++;
   if(dialogueIndex>=dialogue.length){revealWorld();return;}
   renderDialogue();
@@ -121,6 +122,7 @@ function openModal(kicker,title,content,button="KEEP EXPLORING ✦"){
 }
 document.querySelectorAll(".gift").forEach(g=>{
   g.addEventListener("click",()=>{
+    playUiSound("gift");
     currentGift=g.dataset.gift;
     if(currentGift==="memory"){
       memoryIndex=0;showMemory();
@@ -150,3 +152,65 @@ document.getElementById("close-modal").addEventListener("click",closeModal);
 document.getElementById("modal").addEventListener("click",e=>{if(e.target===modal)closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 document.getElementById("modal-next").addEventListener("click",closeModal);
+
+// Soft original ambient music: warm, slow synth chords with occasional bell notes.
+// Browsers require a user gesture before audio can start.
+let audioContext=null, musicTimer=null, musicOn=false, musicStep=0;
+function startAmbient(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const master=audioContext.createGain();master.gain.value=.045;master.connect(audioContext.destination);
+  const notes=[220,261.63,329.63,392,329.63,261.63,196,246.94];
+  function chord(){
+    const now=audioContext.currentTime;
+    const base=notes[musicStep%notes.length];
+    [1,1.25,1.5].forEach((ratio,i)=>{
+      const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+      osc.type="sine";osc.frequency.value=base*ratio;
+      gain.gain.setValueAtTime(0,now);
+      gain.gain.linearRampToValueAtTime(i===0?.18:.09,now+1.2);
+      gain.gain.exponentialRampToValueAtTime(.001,now+5.5);
+      osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+5.7);
+    });
+    if(musicStep%2===0){
+      const bell=audioContext.createOscillator(),g=audioContext.createGain();
+      bell.type="sine";bell.frequency.value=notes[(musicStep+3)%notes.length]*2;
+      g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.12,now+.04);g.gain.exponentialRampToValueAtTime(.0001,now+2.4);
+      bell.connect(g);g.connect(master);bell.start(now);bell.stop(now+2.5);
+    }
+    musicStep++;
+  }
+  chord();musicTimer=setInterval(chord,5200);
+}
+function stopAmbient(){
+  if(musicTimer)clearInterval(musicTimer);musicTimer=null;
+  if(audioContext){audioContext.close();audioContext=null;}
+}
+document.getElementById("music-toggle").addEventListener("click",()=>{
+  musicOn=!musicOn;
+  const button=document.getElementById("music-toggle");
+  button.setAttribute("aria-pressed",String(musicOn));
+  button.textContent=musicOn?"♫ SOUND ON":"♫ SOUND OFF";
+  if(musicOn)startAmbient();else stopAmbient();
+});
+
+function playUiSound(kind){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  const ctx=audioContext||new AudioCtx();
+  if(ctx.state==="suspended")ctx.resume();
+  const now=ctx.currentTime;
+  const notes=kind==="gift"?[523.25,659.25,783.99]:[660,880];
+  notes.forEach((freq,i)=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type=kind==="gift"?"sine":"triangle";
+    osc.frequency.setValueAtTime(freq,now+i*.085);
+    gain.gain.setValueAtTime(.0001,now+i*.085);
+    gain.gain.exponentialRampToValueAtTime(kind==="gift"?.055:.025,now+i*.085+.018);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+(kind==="gift"?.65:.13));
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.085);osc.stop(now+i*.085+(kind==="gift"?.7:.16));
+  });
+  if(!musicOn && !audioContext)setTimeout(()=>ctx.close(),900);
+}
