@@ -9,7 +9,7 @@ const bootLines = [
   "Calibrating environmental sensors........ OK",
   "Mapping local atmospheric conditions..... STABLE",
   "Verifying operator credentials........... CONFIRMED",
-  "Checking scheduled tasks................. 04 FOUND",
+  "Checking scheduled tasks................. 05 FOUND",
   "Encrypted payload........................ SEALED",
   "<span class='warning'>NOTICE: one instruction requires operator approval.</span>",
   "Running final diagnostics.................",
@@ -36,7 +36,7 @@ const dialogue = [
   { who: "LEO", text: "Yeah, that's intentional. Don't read the details out loud." },
   { who: "JARVIS", text: "Understood. Shall I run a systems check?" },
   { who: "LEO", text: "Check the atmosphere, lights, sound... all of it. Make sure everything's ready." },
-  { who: "JARVIS", text: "All systems nominal. I detect four scheduled releases, each tied to a different date." },
+  { who: "JARVIS", text: "All systems nominal. I detect five sealed deliveries across four scheduled dates." },
   { who: "LEO", text: "Good. No spoilers. Let's keep the rest classified until the right time." },
   { who: "JARVIS", text: "Acknowledged. Shall I initiate?" },
   { who: "LEO", text: "Alright, Jarvis. Christmas Protocol." },
@@ -160,10 +160,11 @@ function startSnow() {
 }
 
 const giftSchedule = [
-  { id: "memory", day: 22, date: "TUE · DEC 22", title: "Little Things", label: "LITTLE THINGS" },
-  { id: "game", day: 23, date: "WED · DEC 23", title: "Side Quest", label: "SIDE QUEST" },
+  { id: "memory", day: 22, date: "TUE · DEC 22", title: "The First Scare", label: "THE FIRST SCARE" },
+  { id: "game", day: 23, date: "WED · DEC 23", title: "Player Two", label: "PLAYER TWO" },
   { id: "letter", day: 24, date: "THU · DEC 24", title: "A Note for You", label: "A NOTE FOR YOU" },
-  { id: "final", day: 25, date: "FRI · DEC 25", title: "The Last Present", label: "CHRISTMAS DAY" }
+  { id: "reasons", day: 24, date: "THU · DEC 24", title: "Little Reasons", label: "LITTLE REASONS" },
+  { id: "final", day: 25, date: "FRI · DEC 25", title: "The Last Present", label: "THE LAST PRESENT" }
 ];
 function holidayYear(now = new Date()) {
   return now.getFullYear();
@@ -231,9 +232,9 @@ function openModal(kicker, title, content, buttonText = "CLOSE ✦") {
 }
 
 const littleThings = [
-  { name: "High Rise Rush", title: "The game I said I didn't play", copy: "I told you I wasn't really someone who played new games. Then we tried High Rise Rush together, and somehow it became a game I opened when I had a little time to pass. It started reminding me of that call with you." },
-  { name: "UBG", title: "Just running around", copy: "We called, played UBG, talked about whatever came to mind, ran around and fought other players. Nothing had to be planned. I just liked spending that time with you." },
-  { name: "The feeling", title: "A little harder to explain", copy: "Somewhere between the ordinary messages and everyday conversations, you made me feel something I hadn't felt in a long time — and something entirely new. I wanted you to know that the little moments stayed with me." }
+  { name: "Demonology", title: "The first scare", copy: "I still remember our first time playing Demonology while we were on the phone. We were both getting spooked, and then you said, ‘don't leave me.’ I would love to say I stayed brave and protected you, but I ran and closed the door behind me. In your face. I'm still not claiming that was my finest moment." },
+  { name: "Fish a FNAF", title: "One more random game", copy: "I liked how we could find the most random game and somehow turn it into a whole evening. Fish a FNAF became one of those little adventures. It wasn't really about the game. It was having you there, laughing and figuring things out together." },
+  { name: "The calls", title: "The part I kept", copy: "I remember the times we would try different games just because we wanted an excuse to spend time together on call. Somewhere in all those ordinary moments, you started feeling entirely different from anyone else. I found myself looking forward to you, and that meant more than I knew how to explain." }
 ];
 function showLittleThings() {
   const wrap = document.createElement("div");
@@ -250,14 +251,14 @@ function showLittleThings() {
 }
 
 const quizQuestions = [
-  { question: "Which game did I start opening when I had time to pass?", answers: ["High Rise Rush", "UBG", "A game of chess"], correct: 0, response: "Exactly. I started playing it because it reminded me of our call." },
-  { question: "What did our UBG calls usually turn into?", answers: ["A serious tournament", "Talking, running around and fighting players", "A cooking lesson"], correct: 1, response: "That was the fun of it. We could just be silly and enjoy the call." },
-  { question: "What made those ordinary messages matter?", answers: ["The perfect timing", "A long checklist", "You made me feel something new"], correct: 2, response: "That's the one. Sometimes the little things say the most." }
+  { question: "Which game did we play when we first got spooked together?", answers: ["Demonology", "Fish a FNAF", "High Rise Rush"], correct: 0, response: "Yep. A brave team, right up until someone said ‘don't leave me.’" },
+  { question: "What did I do after you said ‘don't leave me’?", answers: ["Stayed to protect you", "Ran and shut the door in your face", "Paused the game and made tea"], correct: 1, response: "I know. Absolutely heroic behaviour from me. I'll never live that one down." },
+  { question: "What was special about finding random games together?", answers: ["We were trying to set a world record", "The games were always amazing", "It gave us another reason to spend time on call"], correct: 2, response: "Exactly. The game was just the excuse. Getting to spend that time together was the good part." }
 ];
 function showQuiz() {
   const question = quizQuestions[quizIndex];
   $("modal-kicker").textContent = `SIDE QUEST · ${quizIndex + 1} / ${quizQuestions.length}`;
-  $("modal-title").textContent = "How well do you remember?";
+  $("modal-title").textContent = "How well do you remember our side quests?";
   modalContent.innerHTML = `<div class="quiz-card"><p class="quiz-question">${question.question}</p><div class="quiz-answers">${question.answers.map((answer, index) => `<button class="quiz-answer" data-answer="${index}">${answer}</button>`).join("")}</div><p class="quiz-feedback" aria-live="polite"></p></div>`;
   $("modal-next").textContent = "CHOOSE AN ANSWER";
   $("modal-next").disabled = true;
@@ -293,14 +294,37 @@ function showQuizResult() {
 function showLetter() {
   const paper = document.createElement("div");
   paper.className = "letter-paper";
-  paper.innerHTML = `<div class="letter-rule">✦ &nbsp; A LITTLE NOTE &nbsp; ✦</div><p>I wanted to make you a little place you could visit and find pieces of the moments that stayed with me.</p><p>Some memories are big. Some are just us playing a random game, talking, or finding a reason to stay on the call a little longer. But the small ones count too.</p><p>I'm glad those moments happened, and I'm glad our paths crossed. I hope this little corner gives you a reason to smile whenever you visit it.</p><div class="letter-signoff">With care,<br><span>Leo ♡</span></div>`;
+  paper.innerHTML = `<div class="letter-rule">✦ &nbsp; A LITTLE NOTE &nbsp; ✦</div><p>I don't think you always realise how much the little things can mean to someone. The random games, the calls that ran on, the moments where we were both laughing or getting scared over something on a screen — I kept more of those moments than you might think.</p><p>I still smile thinking about Demonology and your “don't leave me,” especially because my response was to abandon you and shut the door. Very dependable of me.</p><p>But honestly, I loved that we could make an evening out of almost anything. I liked getting to know you, hearing about your day, finding another game to try, and having someone I genuinely wanted to spend more time with.</p><p>You're different to me, Riah. I'm glad we crossed paths, and I hope you never feel like the little things you do go unnoticed. I hope this gives you a reason to smile today.</p><div class="letter-signoff">With care,<br><span>Leo ♡</span></div>`;
   openModal("SEALED WITH A LITTLE LOVE", "A note for you", paper, "FOLD THE NOTE ✦");
 }
 function showFinalGift() {
   const final = document.createElement("div");
   final.className = "christmas-reveal-note";
-  final.innerHTML = `<div class="final-star">✧</div><p>I hope the next year gives you reasons to laugh until your cheeks hurt, little adventures worth retelling, and ordinary days that turn out better than expected.</p><p>Thank you for the calls, the games, the random conversations, and the small moments that ended up meaning more than they probably looked like at the time.</p><p>I hope today is gentle with you. I hope you feel appreciated. And I hope this gives you one more reason to smile.</p><div class="letter-signoff">Merry Christmas,<br><span>Leo ♡</span></div>`;
+  final.innerHTML = `<div class="final-star">✧</div><p>Riah, I hope Christmas brings you the kind of happiness that stays with you after the lights come down. I hope the next year gives you new places to see, games to get ridiculously invested in, people who make you laugh, and quiet days where everything feels a little lighter.</p><p>Thank you for the calls, the random games, the scares, the laughs, and all the time we chose to spend together. I don't want to turn this into some huge speech. I just want you to know that you became someone I genuinely look forward to, and that the moments we've shared have a place with me.</p><p>If this little world did one thing, I hope it reminded you that you're appreciated, that you deserve good things, and that there are people who are glad you're here.</p><p>And for the record: next time we play something scary, I might actually stay in the room. No promises.</p><div class="letter-signoff">Merry Christmas,<br><span>Leo ♡</span></div>`;
   openModal("DECEMBER 25 · FINAL DELIVERY", "Merry Christmas", final, "KEEP THIS ONE ✦");
+}
+
+
+function showLittleReasons() {
+  const reasons = [
+    ["Your laugh", "Because it can turn a completely ordinary moment into one I want to remember."],
+    ["Your company", "Because even a random game feels like a good plan when we're playing it together."],
+    ["Your little phrases", "Because some things you say stick in my head and randomly make me smile later."],
+    ["Your curiosity", "Because you're always up for finding something new, even if it turns out to be chaos."],
+    ["Just being you", "Because you don't have to do anything extraordinary to be someone worth appreciating."]
+  ];
+  const panel = document.createElement("div");
+  panel.className = "reasons-panel";
+  panel.innerHTML = `<p class="reasons-intro">A few little things. Open whichever star you like.</p><div class="reason-list">${reasons.map((item, index) => `<button class="reason-card" data-reason="${index}"><span>✦</span><b>${item[0]}</b><i>tap to reveal</i></button>`).join("")}</div><div class="reason-detail" aria-live="polite">Pick a star. There's no wrong order.</div>`;
+  const detail = panel.querySelector(".reason-detail");
+  panel.querySelectorAll(".reason-card").forEach((button) => button.addEventListener("click", () => {
+    const [heading, copy] = reasons[Number(button.dataset.reason)];
+    button.classList.add("revealed");
+    button.querySelector("i").textContent = "FOUND";
+    detail.innerHTML = `<strong>${heading}</strong><p>${copy}</p>`;
+    playUiSound("success");
+  }));
+  openModal("BONUS DELIVERY · 04B", "Little Reasons", panel, "KEEP THESE ✦");
 }
 
 function closeModal() {
@@ -342,6 +366,7 @@ document.querySelectorAll(".gift").forEach((gift) => {
       if (item.id === "memory") showLittleThings();
       else if (item.id === "game") { quizIndex = 0; quizScore = 0; showQuiz(); }
       else if (item.id === "letter") showLetter();
+      else if (item.id === "reasons") showLittleReasons();
       else showFinalGift();
     }, 850);
   });

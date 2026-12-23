@@ -1,43 +1,44 @@
-# Operation Christmas
+# Operation Christmas — Riah Edition
 
-A small interactive Christmas scene made with HTML, CSS and vanilla JavaScript. It is a static site, so it can be hosted on GitHub Pages without a build step or server.
+A small interactive Christmas world built with HTML, CSS and vanilla JavaScript. It is a static site and can be hosted directly on GitHub Pages.
 
 ## Run it locally
 
-Open `index.html` in a browser. For the most reliable audio playback, serve the folder with a local web server (VS Code Live Server works well). Browsers can block sound until the visitor interacts with the page; the first **Continue** button is the fallback.
+Open `index.html` in a browser. For reliable audio playback, serve the folder with a local web server (for example, VS Code Live Server). Browsers can block sound until the visitor interacts with the page; the first **Continue** button is the fallback.
 
 ## Publish with GitHub Pages
 
-1. Create a repository for the site.
+1. Create a repository for the Riah edition.
 2. Upload the contents of this folder, including `assets/`.
-3. Open **Settings → Pages** in the repository.
-4. Select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-5. Open the Pages URL after the deployment finishes.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**, then choose `main` and `/ (root)`.
+5. Save and open the Pages URL after deployment finishes.
 
-Keep `index.html`, `style.css`, `script.js` and `assets/` together. The asset paths are relative, so the project also works when it is published from a repository subfolder.
+Keep `index.html`, `style.css`, `script.js` and `assets/` together. All local asset paths are relative to the project folder.
 
-## The experience
+## What's in this edition
 
-- A short J.A.R.V.I.S. system check and a dialogue between J.A.R.V.I.S. and Leo.
-- Different retro voice ticks for each speaker while their lines type out.
-- The Christmas scene appears only after the final **Christmas Protocol** line.
-- Four wrapped presents are released on consecutive local calendar dates:
-  - December 22 — **Little Things**, three interactive memory signals.
-  - December 23 — **Side Quest**, a short quiz.
-  - December 24 — **A Note for You**, a letter from Leo.
-  - December 25 — **Christmas Day**, the final message.
-- A live countdown, snowfall, animated tree, present-opening effects and a sound control.
+- A J.A.R.V.I.S. system check and a deliberately vague conversation between J.A.R.V.I.S. and Leo before **Christmas Protocol** is initiated.
+- Speaker-labelled dialogue with separate retro voice ticks for J.A.R.V.I.S. and Leo.
+- A layered winter-night environment with aurora, moonlight, distant mountains, a small lit village, snow-covered foreground, evergreen silhouettes and a larger decorated tree.
+- Five wrapped presents released across four dates:
+  - **December 22 — The First Scare:** three personal memory signals about Demonology, the “don't leave me” moment, and the random games played together.
+  - **December 23 — Player Two:** a short quiz about those shared moments.
+  - **December 24 — A Note for You:** a personal letter.
+  - **December 24 — Little Reasons:** five small messages she can reveal in any order.
+  - **December 25 — The Last Present:** the final Christmas message.
+- A live countdown, animated snowfall, tree lighting, present-opening effects and a sound control.
 
-The schedule uses the visitor's device-local date and time. Each present stays wrapped until midnight at the start of its release date. Earlier presents remain available after they open.
+The release schedule uses the visitor's device-local date and time. Presents become available at midnight at the start of their release date and remain available afterwards. The Christmas Day present stays wrapped until December 25.
 
 ## Music and sound
 
-The background track is the instrumental recording **“We Wish You a Merry Christmas”** arranged by Kevin MacLeod. It is streamed from Wikimedia Commons, so the visitor needs an internet connection for the music. The recording is licensed under **CC BY 4.0**.
+The background track is the instrumental recording **“We Wish You a Merry Christmas”** arranged by Kevin MacLeod. It streams from Wikimedia Commons, so an internet connection is required for the music. The recording is licensed under **CC BY 4.0**.
 
 Credit: Kevin MacLeod — [Incompetech](https://incompetech.com/). Licence: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The short J.A.R.V.I.S. and Leo speech ticks, interface sounds and present-opening cues are generated in the browser. They are original sound effects, not samples from a game or film.
+J.A.R.V.I.S. and Leo's short speech ticks, interface sounds and present-opening cues are generated in the browser. They are original sound effects.
 
-## Editing the personal content
+## Personal content
 
-The memory signals, quiz questions, letter and final Christmas message are near the middle of `script.js`. The recipient's name is intentionally not shown. Make a separate copy of the repository before creating another edition with different memories or wording.
+Riah's memories, quiz, letter and final message are in `script.js`. Edit the copy there if you want to adjust the wording before publishing. Keep this folder/repository separate from the future Roz edition so the two sets of personal content don't get mixed.
