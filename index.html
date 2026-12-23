@@ -42,20 +42,20 @@
     <section id="world" class="screen world-screen hidden">
       <header class="hud">
         <div class="brand"><span class="brand-mark">✦</span><div><b>OPERATION CHRISTMAS</b><small>PERSONAL HOLIDAY EXPERIENCE</small></div></div>
-        <div class="countdown"><button id="music-toggle" class="music-toggle" aria-pressed="false">♫ SOUND OFF</button><small>CHRISTMAS ARRIVES IN</small><div class="time-grid"><span><b id="days">00</b><i>DAYS</i></span><span><b id="hours">00</b><i>HRS</i></span><span><b id="minutes">00</b><i>MIN</i></span><span><b id="seconds">00</b><i>SEC</i></span></div></div>
+        <div class="countdown"><button id="music-toggle" class="music-toggle" aria-pressed="true">♫ SOUND ON</button><small>CHRISTMAS ARRIVES IN</small><div class="time-grid"><span><b id="days">00</b><i>DAYS</i></span><span><b id="hours">00</b><i>HRS</i></span><span><b id="minutes">00</b><i>MIN</i></span><span><b id="seconds">00</b><i>SEC</i></span></div></div>
       </header>
       <div class="world-heading"><p class="eyebrow">A LITTLE WORLD, MADE WITH YOU IN MIND</p><h1>For someone <em id="recipient-title">special</em><span> ✧</span></h1><p>Take your time. There are little pieces of us tucked in the snow.</p></div>
       <div class="scene" id="scene">
-        <div class="moon"></div><div class="aurora"></div>
+        <div class="moon"></div><div class="aurora"></div><div class="distant-lights" aria-hidden="true"></div>
         <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
-        <div class="tree-glow"></div>
+        <div class="tree-glow"></div><div class="tree-rays" aria-hidden="true"></div>
         <div class="tree"><div class="tree-star">✦</div><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="trunk"></div><div class="ornament o1"></div><div class="ornament o2"></div><div class="ornament o3"></div><div class="ornament o4"></div><div class="lights"></div></div>
         <div class="snow-ground"></div>
         <button class="gift gift-one" data-gift="memory" aria-label="Open the memory present"><span class="gift-box">🎁</span><small>MEMORIES</small></button>
         <button class="gift gift-two" data-gift="game" aria-label="Open the little game present"><span class="gift-box">🎁</span><small>OUR LITTLE THINGS</small></button>
         <button class="gift gift-three" data-gift="letter" aria-label="Open the letter present"><span class="gift-box">🎁</span><small>A NOTE FOR YOU</small></button>
         <button class="gift gift-final" data-gift="final" aria-label="Open the ultimate present"><span class="gift-box">🎁</span><small>THE LAST PRESENT</small><i id="lock-label">LOCKED UNTIL CHRISTMAS</i></button>
-        <div class="scene-caption">✧ THE CHRISTMAS CORNER ✧</div>
+        <div class="scene-caption">✧ THE CHRISTMAS CORNER ✧</div><div class="gift-opening-flash" id="gift-flash" aria-hidden="true"></div>
       </div>
       <footer class="world-footer"><span>MADE WITH CARE BY LEO</span><span>✦ &nbsp; EVERY PRESENT HOLDS A LITTLE SOMETHING</span></footer>
     </section>

@@ -67,6 +67,7 @@ function renderDialogue(){
   document.getElementById("next-line").textContent = dialogueIndex === dialogue.length-1 ? "INITIATE ✦" : "CONTINUE ▶";
 }
 document.getElementById("next-line").addEventListener("click",()=>{
+  if(!musicStarted) startMusic();
   playUiSound("tap");
   dialogueIndex++;
   if(dialogueIndex>=dialogue.length){revealWorld();return;}
@@ -102,7 +103,7 @@ function updateCountdown(){
   const units=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
   ["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(units[i]).padStart(2,"0"));
   const final=document.querySelector('[data-gift="final"]');
-  const unlocked=now>=new Date(now.getFullYear(),11,25,0,0,0) || (now.getMonth()>11 || (now.getMonth()===11&&now.getDate()>=25));
+  const unlocked=now.getMonth()===11 && now.getDate()>=25;
   final.classList.toggle("unlocked",unlocked);
   document.getElementById("lock-label").textContent=unlocked?"READY TO OPEN":"UNLOCKS ON CHRISTMAS";
 }
@@ -119,22 +120,30 @@ function openModal(kicker,title,content,button="KEEP EXPLORING ✦"){
 }
 document.querySelectorAll(".gift").forEach(g=>{
   g.addEventListener("click",()=>{
+    if(g.classList.contains("opening")) return;
+    if(!musicStarted) startMusic();
     playUiSound("gift");
+    g.classList.add("opening");
+    const flash=document.getElementById("gift-flash");
+    flash.classList.remove("flash");void flash.offsetWidth;flash.classList.add("flash");
     currentGift=g.dataset.gift;
-    if(currentGift==="memory"){
-      memoryIndex=0;showMemory();
-    }else if(currentGift==="game"){
-      openModal("A LITTLE SIDE QUEST","The rules are simple","Pick a number from 1 to 3 in your head. Each one is a tiny reminder:\n\n1 — The random calls.\n2 — The games we got way too invested in.\n3 — The moments that were special just because it was you.\n\nNo score. No winner. I just hope one of these made you smile.");
-    }else if(currentGift==="letter"){
-      openModal("SEALED WITH A LITTLE LOVE","A note from Leo",person.letter);
-    }else if(currentGift==="final"){
-      const now=new Date(), christmas=new Date(now.getFullYear(),11,25);
-      if(now<christmas && now.getMonth()===11){
-        openModal("NOT QUITE YET","A little patience…","This present is saving its surprise for Christmas Day. Some things are worth waiting for. Come back on December 25. ✨","I'LL BE BACK ✦");
-      }else{
-        openModal("THE FINAL PRESENT","One last thing…","This is where your ultimate surprise goes. Leo, edit the final present text in script.js when you decide what you want to reveal. ❤️","CLOSE ✦");
+    setTimeout(()=>{
+      g.classList.remove("opening");
+      if(currentGift==="memory"){
+        memoryIndex=0;showMemory();
+      }else if(currentGift==="game"){
+        openModal("A LITTLE SIDE QUEST","The rules are simple","Pick a number from 1 to 3 in your head. Each one is a tiny reminder:\n\n1 — The random calls.\n2 — The games we got way too invested in.\n3 — The moments that were special just because it was you.\n\nNo score. No winner. I just hope one of these made you smile.");
+      }else if(currentGift==="letter"){
+        openModal("SEALED WITH A LITTLE LOVE","A note from Leo",person.letter);
+      }else if(currentGift==="final"){
+        const now=new Date(),unlocked=now.getMonth()===11&&now.getDate()>=25;
+        if(!unlocked){
+          openModal("NOT QUITE YET","A little patience…","This present is saving its surprise for Christmas Day. Some things are worth waiting for. Come back on December 25. ✨","I'LL BE BACK ✦");
+        }else{
+          openModal("THE FINAL PRESENT","One last thing…","This is where your ultimate surprise goes. Leo, edit the final present text in script.js when you decide what you want to reveal. ❤️","CLOSE ✦");
+        }
       }
-    }
+    },850);
   });
 });
 function showMemory(){
@@ -150,64 +159,52 @@ document.getElementById("modal").addEventListener("click",e=>{if(e.target===moda
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 document.getElementById("modal-next").addEventListener("click",closeModal);
 
-// Soft original ambient music: warm, slow synth chords with occasional bell notes.
-// Browsers require a user gesture before audio can start.
-let audioContext=null, musicTimer=null, musicOn=false, musicStep=0;
-function startAmbient(){
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  audioContext=audioContext||new AudioCtx();
-  if(audioContext.state==="suspended")audioContext.resume();
-  const master=audioContext.createGain();master.gain.value=.045;master.connect(audioContext.destination);
-  const notes=[220,261.63,329.63,392,329.63,261.63,196,246.94];
-  function chord(){
-    const now=audioContext.currentTime;
-    const base=notes[musicStep%notes.length];
-    [1,1.25,1.5].forEach((ratio,i)=>{
-      const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-      osc.type="sine";osc.frequency.value=base*ratio;
-      gain.gain.setValueAtTime(0,now);
-      gain.gain.linearRampToValueAtTime(i===0?.18:.09,now+1.2);
-      gain.gain.exponentialRampToValueAtTime(.001,now+5.5);
-      osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+5.7);
-    });
-    if(musicStep%2===0){
-      const bell=audioContext.createOscillator(),g=audioContext.createGain();
-      bell.type="sine";bell.frequency.value=notes[(musicStep+3)%notes.length]*2;
-      g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.12,now+.04);g.gain.exponentialRampToValueAtTime(.0001,now+2.4);
-      bell.connect(g);g.connect(master);bell.start(now);bell.stop(now+2.5);
-    }
-    musicStep++;
-  }
-  chord();musicTimer=setInterval(chord,5200);
+// Original Christmas waltz: a gentle piano-like lead, warm sustained harmony,
+// moving bass and celesta-like bells. Starts on the first user gesture because
+// browsers generally block audible autoplay before interaction.
+let audioContext=null, musicTimer=null, musicStarted=false, musicOn=true;
+let musicBeat=0, masterGain=null;
+const beatMs=430;
+const midi=n=>440*Math.pow(2,(n-69)/12);
+const melody=[79,0,76,74,72,0,74,76,79,0,81,79,76,0,74,72,74,0,76,79,84,0,83,81,79,0,76,74,72,0,0,0,79,0,76,74,72,0,74,76,79,0,81,84,83,0,81,79,76,0,79,81,79,0,76,74,72,0,0,0,0,0,0,0];
+const progressions=[{root:43,chord:[55,59,62]},{root:38,chord:[54,57,62]},{root:40,chord:[52,55,59]},{root:36,chord:[52,55,60]}];
+function tone(freq,when,duration,volume,type='sine'){
+  if(!audioContext||!masterGain)return;
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,when);
+  gain.gain.setValueAtTime(.0001,when);gain.gain.linearRampToValueAtTime(volume,when+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.connect(gain);gain.connect(masterGain);osc.start(when);osc.stop(when+duration+.03);
 }
-function stopAmbient(){
-  if(musicTimer)clearInterval(musicTimer);musicTimer=null;
-  if(audioContext){audioContext.close();audioContext=null;}
+function playMusicBeat(){
+  if(!audioContext||!masterGain||!musicOn)return;
+  const now=audioContext.currentTime+.025,bar=Math.floor(musicBeat/12)%4,beat=musicBeat%12,h=progressions[bar];
+  const note=melody[musicBeat%melody.length];
+  if(note){tone(midi(note),now,.72,.105,'triangle');if(musicBeat%4===0)tone(midi(note+12),now+.015,1.25,.025,'sine');}
+  if(beat===0)tone(midi(h.root),now,1.05,.075,'sine');
+  if(beat===4)tone(midi(h.chord[1]),now,.8,.025,'sine');
+  if(beat===8)tone(midi(h.chord[2]),now,.8,.028,'sine');
+  if(beat===0||beat===6){const bell=beat===0?h.chord[2]+12:h.chord[1]+12;tone(midi(bell),now+.04,1.65,.055,'sine');tone(midi(bell+12),now+.055,1.2,.012,'sine');}
+  musicBeat++;
 }
-document.getElementById("music-toggle").addEventListener("click",()=>{
-  musicOn=!musicOn;
-  const button=document.getElementById("music-toggle");
-  button.setAttribute("aria-pressed",String(musicOn));
-  button.textContent=musicOn?"♫ SOUND ON":"♫ SOUND OFF";
-  if(musicOn)startAmbient();else stopAmbient();
+function startMusic(){
+  if(musicStarted)return;
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();if(audioContext.state==='suspended')audioContext.resume();
+  masterGain=audioContext.createGain();masterGain.gain.value=.62;masterGain.connect(audioContext.destination);
+  musicStarted=true;musicOn=true;const button=document.getElementById('music-toggle');
+  button.setAttribute('aria-pressed','true');button.textContent='♫ SOUND ON';playMusicBeat();musicTimer=setInterval(playMusicBeat,beatMs);
+}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(.0001,audioContext.currentTime,.12);musicOn=false;}
+function resumeMusic(){if(!audioContext)return;if(audioContext.state==='suspended')audioContext.resume();if(masterGain)masterGain.gain.setTargetAtTime(.62,audioContext.currentTime,.15);musicOn=true;if(!musicTimer){playMusicBeat();musicTimer=setInterval(playMusicBeat,beatMs);}}
+document.getElementById('music-toggle').addEventListener('click',()=>{
+  if(!musicStarted){startMusic();return;}
+  if(musicOn){stopMusic();document.getElementById('music-toggle').textContent='♫ SOUND OFF';document.getElementById('music-toggle').setAttribute('aria-pressed','false');}
+  else{resumeMusic();document.getElementById('music-toggle').textContent='♫ SOUND ON';document.getElementById('music-toggle').setAttribute('aria-pressed','true');}
 });
-
 function playUiSound(kind){
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  const ctx=audioContext||new AudioCtx();
-  if(ctx.state==="suspended")ctx.resume();
-  const now=ctx.currentTime;
-  const notes=kind==="gift"?[523.25,659.25,783.99]:[660,880];
-  notes.forEach((freq,i)=>{
-    const osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type=kind==="gift"?"sine":"triangle";
-    osc.frequency.setValueAtTime(freq,now+i*.085);
-    gain.gain.setValueAtTime(.0001,now+i*.085);
-    gain.gain.exponentialRampToValueAtTime(kind==="gift"?.055:.025,now+i*.085+.018);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+(kind==="gift"?.65:.13));
-    osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.085);osc.stop(now+i*.085+(kind==="gift"?.7:.16));
-  });
-  if(!musicOn && !audioContext)setTimeout(()=>ctx.close(),900);
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();if(audioContext.state==='suspended')audioContext.resume();
+  const now=audioContext.currentTime,notes=kind==='gift'?[72,76,79,84]:[76,79];
+  notes.forEach((note,i)=>tone(midi(note),now+i*.075,kind==='gift'?.42:.14,kind==='gift'?.045:.018,'triangle'));
 }

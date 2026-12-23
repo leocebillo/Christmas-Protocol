@@ -46,3 +46,28 @@
 .protocol-shutdown{animation:shutdown .9s ease-in forwards}
 @keyframes shutdown{to{opacity:0;filter:brightness(4) blur(14px);transform:scale(1.04)}}
 @media(max-width:650px){.dialogue-stage{width:96vw;gap:5px;min-height:440px}.jarvis-hud{flex-basis:118px;height:180px;margin-left:-8px}.hud-data{font-size:5px}.hud-core i{font-size:4px}.pixel-leo{flex-basis:92px;height:205px;margin-right:-8px}.speech{padding:18px 14px;min-height:225px}.speech p{font-size:12px;min-height:135px}}
+
+/* Christmas-world pass: richer atmosphere, depth and present-opening motion. */
+.distant-lights{position:absolute;inset:0 0 22%;opacity:.6;background:radial-gradient(ellipse at 12% 48%,#f8d99b55 0 1px,transparent 3px),radial-gradient(ellipse at 83% 35%,#b8f0e655 0 1px,transparent 3px),radial-gradient(ellipse at 70% 70%,#f8d99b66 0 1px,transparent 3px);background-size:145px 105px,180px 130px,220px 150px;filter:blur(.3px);animation:distantTwinkle 4s ease-in-out infinite alternate}
+@keyframes distantTwinkle{to{opacity:.25;transform:translateY(-5px)}}
+.tree-rays{position:absolute;left:50%;bottom:9%;width:440px;height:430px;transform:translateX(-50%);background:conic-gradient(from 0deg,transparent,#f8df9b0b,transparent 12%,#b9f4dc0b,transparent 25%);filter:blur(9px);animation:rayTurn 35s linear infinite;pointer-events:none}
+@keyframes rayTurn{to{transform:translateX(-50%) rotate(360deg)}}
+.tree{animation:treeBreath 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes treeBreath{50%{filter:drop-shadow(0 0 32px #d4e9a977)}}
+.tree-star{animation:starPulse 2.4s ease-in-out infinite}
+@keyframes starPulse{50%{text-shadow:0 0 30px #ffe8a3,0 0 55px #ffe8a388;transform:scale(1.13)}}
+.gift{transform-origin:50% 85%;isolation:isolate}
+.gift-box{display:block;position:relative;transition:filter .25s;filter:drop-shadow(0 5px 5px #0007)}
+.gift:hover .gift-box{filter:drop-shadow(0 0 15px #ffe4a5aa)}
+.gift.opening{animation:giftUnwrap .85s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.gift.opening .gift-box{animation:giftPop .85s ease-in-out both}
+@keyframes giftUnwrap{0%{transform:translateY(0) rotate(0) scale(1)}18%{transform:translateY(-7px) rotate(-8deg) scale(1.08)}35%{transform:translateY(-2px) rotate(8deg) scale(1.1)}58%{transform:translateY(-28px) rotate(-3deg) scale(1.2);filter:brightness(1.5)}100%{transform:translateY(-46px) rotate(0) scale(.25);opacity:0;filter:brightness(2.2)}}
+@keyframes giftPop{0%,35%{filter:drop-shadow(0 0 4px #ffe4a5)}60%{filter:drop-shadow(0 0 24px #fff0b9)}100%{filter:drop-shadow(0 0 34px #fff0b9)}}
+.gift-opening-flash{position:absolute;z-index:8;left:50%;top:53%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 5%,#ffe6a4 12%,#ffe6a455 36%,transparent 70%)}
+.gift-opening-flash.flash{animation:giftFlash .85s ease-out both}
+@keyframes giftFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(26)}}
+.gift-final.unlocked .gift-box{animation:finalGlow 1.8s ease-in-out infinite alternate}
+@keyframes finalGlow{to{filter:drop-shadow(0 0 18px #ffe39a)}}
+.modal-card{background:linear-gradient(145deg,#fffaf0,#e9f0e9);border-color:#d5c69d;box-shadow:0 0 0 1px #fff8,0 22px 70px #0008,12px 12px 0 #0004}
+.primary-button{background:linear-gradient(110deg,#214e4b,#32695d);box-shadow:0 5px 15px #214e4b33}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
