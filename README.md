@@ -1,23 +1,31 @@
 # Operation Christmas
 
-A name-free Christmas experience built with plain HTML, CSS and JavaScript for GitHub Pages.
+A romantic, cinematic Christmas experience built with vanilla HTML, CSS and JavaScript. Designed for GitHub Pages.
+
+## Run locally
+
+Open `index.html` in a modern browser. For the most reliable audio playback, serve the folder over HTTP (for example, with VS Code Live Server) rather than opening it as a `file://` URL.
 
 ## Publish with GitHub Pages
-1. Create a repository and upload the contents of this folder to its root.
-2. Open **Settings → Pages**.
-3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
 
-This is edition one. The recipient name is intentionally blank. A second repository can later be made from this template with its own memories and letter.
+1. Create a new GitHub repository.
+2. Upload the contents of this folder (`index.html`, `style.css`, `script.js`, and `assets/`).
+3. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+4. Open the published Pages URL.
 
-## What's in this pass
-- Existing JARVIS holographic boot and dialogue experience retained.
-- Christmas environment enhanced with atmospheric lights, tree glow and subtle motion.
-- Presents now shake, rise and burst into a magical reveal before their contents appear.
-- An original, repeating Christmas-waltz-style melody is synthesized in the browser with a lead, bass movement and bell accents.
-- Music is set to on by default and begins at the first interaction (the browser blocks audible autoplay before a user gesture). The sound control can mute or resume it.
-- Countdown and final-present lock are based on the visitor's local date.
+## Included
 
-## Customize
-Edit the `person` object near the top of `script.js` to update the three memory cards and letter. The ultimate present is in the `final` gift click handler near the bottom of `script.js`.
+- JARVIS-inspired holographic intro with dialogue states and a listening/head-turn effect.
+- Leo pixel character entrance in the dialogue and a walk-in during the Christmas reveal.
+- Staged tree reveal, snow, aurora-like atmosphere, lights and glowing tree topper.
+- Four wrapped presents with lid, ribbon and bow opening animations.
+- Live Christmas countdown and locked final present.
+- Original 45-second Christmas waltz recording (`assets/christmas-waltz.mp3`) with piano-like melody, warm string harmony, celesta accents and bass.
 
-No build step or dependencies are required.
+## Audio behavior
+
+The soundtrack is enabled by default and the page attempts autoplay. Browsers commonly block audio until a user gesture, so the first **Continue** click starts the soundtrack when autoplay was blocked. The Sound On/Off control remains available in the Christmas world.
+
+## Personalization
+
+The current content is the Roz edition, with the recipient's visible name left blank. Edit the `person` object near the top of `script.js` to change memories and the letter for the other repository. The ultimate-present text is intentionally a placeholder until Leo decides on the surprise.

@@ -29,7 +29,7 @@
         <div class="jarvis-hud character" aria-label="JARVIS holographic interface">
           <div class="hud-orbit orbit-a"></div><div class="hud-orbit orbit-b"></div>
           <div class="hud-orbit orbit-c"></div><div class="hud-sweep"></div>
-          <div class="hud-core"><span>J</span><i>AI ONLINE</i></div>
+          <div class="hud-core"><span>J</span><i>AI ONLINE</i><b class="hud-eyes" aria-hidden="true"></b></div>
           <div class="hud-ticks"></div><div class="hud-data data-top">SYSTEM<br>INTEGRITY <b>98.7%</b></div>
           <div class="hud-data data-bottom">HOLIDAY<br>PROTOCOL <b>STANDBY</b></div>
         </div>
@@ -51,11 +51,11 @@
         <div class="tree-glow"></div><div class="tree-rays" aria-hidden="true"></div>
         <div class="tree"><div class="tree-star">✦</div><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="trunk"></div><div class="ornament o1"></div><div class="ornament o2"></div><div class="ornament o3"></div><div class="ornament o4"></div><div class="lights"></div></div>
         <div class="snow-ground"></div>
-        <button class="gift gift-one" data-gift="memory" aria-label="Open the memory present"><span class="gift-box">🎁</span><small>MEMORIES</small></button>
-        <button class="gift gift-two" data-gift="game" aria-label="Open the little game present"><span class="gift-box">🎁</span><small>OUR LITTLE THINGS</small></button>
-        <button class="gift gift-three" data-gift="letter" aria-label="Open the letter present"><span class="gift-box">🎁</span><small>A NOTE FOR YOU</small></button>
-        <button class="gift gift-final" data-gift="final" aria-label="Open the ultimate present"><span class="gift-box">🎁</span><small>THE LAST PRESENT</small><i id="lock-label">LOCKED UNTIL CHRISTMAS</i></button>
-        <div class="scene-caption">✧ THE CHRISTMAS CORNER ✧</div><div class="gift-opening-flash" id="gift-flash" aria-hidden="true"></div>
+        <button class="gift gift-one" data-gift="memory" aria-label="Open the memory present"><span class="gift-box" aria-hidden="true"><i class="gift-lid"></i><i class="gift-ribbon"></i><i class="gift-bow"></i></span><small>MEMORIES</small></button>
+        <button class="gift gift-two" data-gift="game" aria-label="Open the little game present"><span class="gift-box" aria-hidden="true"><i class="gift-lid"></i><i class="gift-ribbon"></i><i class="gift-bow"></i></span><small>OUR LITTLE THINGS</small></button>
+        <button class="gift gift-three" data-gift="letter" aria-label="Open the letter present"><span class="gift-box" aria-hidden="true"><i class="gift-lid"></i><i class="gift-ribbon"></i><i class="gift-bow"></i></span><small>A NOTE FOR YOU</small></button>
+        <button class="gift gift-final" data-gift="final" aria-label="Open the ultimate present"><span class="gift-box" aria-hidden="true"><i class="gift-lid"></i><i class="gift-ribbon"></i><i class="gift-bow"></i></span><small>THE LAST PRESENT</small><i id="lock-label">LOCKED UNTIL CHRISTMAS</i></button>
+        <div class="scene-caption">✧ THE CHRISTMAS CORNER ✧</div><div class="gift-opening-flash" id="gift-flash" aria-hidden="true"></div><div class="world-leo" id="world-leo" aria-hidden="true"><img src="assets/leo.png" alt=""></div>
       </div>
       <footer class="world-footer"><span>MADE WITH CARE BY LEO</span><span>✦ &nbsp; EVERY PRESENT HOLDS A LITTLE SOMETHING</span></footer>
     </section>
@@ -70,6 +70,7 @@
       <button id="modal-next" class="primary-button">KEEP EXPLORING ✦</button>
     </article>
   </div>
+  <audio id="christmas-music" src="assets/christmas-waltz.mp3" preload="auto" loop></audio>
   <script src="script.js"></script>
 </body>
 </html>
