@@ -563,3 +563,65 @@
 .director-panel{color:#dbe9e9}.director-panel>p{color:#9eb8bb;font-size:13px;line-height:1.6}.director-eyebrow{font:10px "DM Mono",monospace!important;letter-spacing:1.4px;color:#9cebd8!important}.director-panel h3{font:28px Georgia,serif;color:#f4e6c6;margin:5px 0}.director-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}.director-actions button,.director-dialogue{display:flex;flex-direction:column;gap:6px;text-align:left;padding:13px;border:1px solid #8bb7b266;background:linear-gradient(145deg,#183247,#0d1d30);color:#eaf4ed;cursor:pointer}.director-actions button:hover,.director-dialogue:hover{border-color:#e7ce91;transform:translateY(-2px)}.director-actions small{font:9px "DM Mono",monospace;color:#d7bd83}.director-dialogue{width:100%;display:block;text-align:center;font:10px "DM Mono",monospace;letter-spacing:1.2px;color:#e6d19d}
 .personal-finale p{margin:0 0 17px}
 @media(prefers-reduced-motion:reduce){.gift.opening,.gift.opening .gift-box,.gift.opening .gift-lid,.gift.opening .gift-bow,.scene.cinematic-opening:before,.scene.cinematic-opening .tree,.gift-sparkle-layer i{animation:none!important}}
+
+
+/* Small-screen finishing pass: keep the full winter scene and every gift easy to tap. */
+@media (max-width: 700px) {
+  .hud { gap: 12px; align-items: flex-start; }
+  .brand { min-width: 0; }
+  .countdown { flex: 0 0 auto; }
+  .world-heading { padding-inline: 14px; }
+  .world-heading h1 { font-size: clamp(30px, 8vw, 46px); line-height: 1.08; }
+  .scene {
+    height: 650px;
+    min-height: 650px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .tree {
+    width: min(64vw, 275px);
+    height: min(98vw, 390px);
+    bottom: 19%;
+    transform: translateX(-50%);
+  }
+  .tree-star { top: -4%; }
+  .world-leo { bottom: 20%; width: 58px; height: 104px; }
+  .gift {
+    width: 30%;
+    min-width: 0;
+    max-width: 118px;
+    gap: 3px;
+    padding: 5px 2px;
+    touch-action: manipulation;
+  }
+  .gift-box { transform: scale(.82); transform-origin: center bottom; margin-bottom: -2px; }
+  .gift small { font-size: clamp(7px, 1.8vw, 9px); letter-spacing: .45px; white-space: normal; line-height: 1.25; }
+  .gift-date, .gift-status { font-size: clamp(6px, 1.45vw, 7px) !important; letter-spacing: .35px; }
+  .gift-one { left: 3%; right: auto; bottom: 17%; }
+  .gift-two { left: auto; right: 3%; bottom: 17%; }
+  .gift-three { left: 2%; right: auto; bottom: 2%; transform: none; }
+  .gift-bonus { left: 35%; right: auto; bottom: 2%; }
+  .gift-final { left: auto; right: 2%; bottom: 2%; transform: none; }
+  .gift-final:hover { transform: translateY(-5px) scale(1.03); }
+  .scene-caption { bottom: 0; font-size: 6px; }
+  .modal-backdrop { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); align-items: center; }
+  .modal-card { width: 100%; max-height: min(88svh, 760px); overflow-y: auto; overscroll-behavior: contain; padding: 25px 18px 20px; }
+  .modal-card h2 { font-size: clamp(25px, 7vw, 31px); line-height: 1.15; padding-right: 18px; }
+  .modal-content { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+  .personal-finale p { font-size: 14px; line-height: 1.8; }
+  .letter-paper { padding: 20px 16px; }
+  .letter-paper p { font-size: 14px; line-height: 1.85; }
+  .director-actions { grid-template-columns: 1fr; }
+  .primary-button, .modal-card button { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .scene { height: 620px; min-height: 620px; }
+  .gift { width: 32%; }
+  .gift-box { transform: scale(.74); }
+  .gift small { font-size: 6.5px; }
+  .time-grid { gap: 4px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .modal-card { max-height: 90svh; }
+  .scene { height: 520px; min-height: 520px; }
+}
