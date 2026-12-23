@@ -172,7 +172,7 @@ const music = $("christmas-music");
 let musicStarted = false, musicOn = true;
 async function startMusic() {
   if (musicStarted) return;
-  music.volume = 0.72;
+  music.volume = 0.62;
   try {
     await music.play();
     musicStarted = true; musicOn = true; updateMusicButton();
@@ -194,7 +194,7 @@ $("music-toggle").addEventListener("click", async () => {
   updateMusicButton();
 });
 // A best-effort autoplay attempt; the intro's first click is the reliable fallback.
-window.addEventListener("load", () => { music.volume = 0.72; music.play().then(() => { musicStarted = true; updateMusicButton(); }).catch(() => {}); }, { once: true });
+window.addEventListener("load", () => { music.volume = 0.62; music.play().then(() => { musicStarted = true; updateMusicButton(); }).catch(() => {}); }, { once: true });
 
 let sfxContext;
 function playUiSound(kind) {
