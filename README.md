@@ -1,4 +1,4 @@
-# Operation Christmas
+# Operation Christmas — Riah Edition
 
 A small interactive Christmas world built with HTML, CSS and vanilla JavaScript. It is a static site and can be hosted directly on GitHub Pages.
 
@@ -42,3 +42,9 @@ J.A.R.V.I.S. and Leo's short speech ticks, interface sounds and present-opening 
 ## Personal content
 
 Riah's memories, quiz, letter and final message are in `script.js`. Edit the copy there if you want to adjust the wording before publishing. Keep this folder/repository separate from the future Roz edition so the two sets of personal content don't get mixed.
+
+## Private preview for Leo
+
+Append `?director=1` to the site's URL to show the private **Director View** button. It lets you preview every present immediately and replay the J.A.R.V.I.S. / Leo introduction. The control is hidden for normal visitors unless that query parameter is present. Do not share the director URL publicly.
+
+Each gift now has a staged opening: the scene blooms, the box rises, its lid lifts away, and a small burst of light appears before the contents are shown.

@@ -539,3 +539,27 @@
 @media(prefers-reduced-motion:reduce){
   .aurora,.tree,.tree-star,.distant-lights,.pine-line i:after{animation:none!important}
 }
+
+/* A present should feel like a tiny scene, not a button opening a dialog. */
+.gift{transform-origin:50% 100%;will-change:transform,filter}
+.gift.opening{z-index:30;animation:giftLift 1.85s cubic-bezier(.2,.8,.18,1) forwards;filter:drop-shadow(0 0 24px #ffe9b8cc)}
+.gift.opening .gift-box{animation:giftRise 1.85s ease-in-out forwards}
+.gift.opening .gift-lid{animation:lidLaunch 1.1s .38s cubic-bezier(.18,.8,.2,1) forwards;transform-origin:12% 100%}
+.gift.opening .gift-bow{animation:bowLift .85s .32s ease-out forwards}
+@keyframes giftLift{0%{translate:0 0;scale:1}28%{translate:0 -34px;scale:1.16}55%{translate:0 -52px;scale:1.24}100%{translate:0 -30px;scale:1.12}}
+@keyframes giftRise{0%{filter:brightness(1)}30%{filter:brightness(1.8)}100%{filter:brightness(1.45)}}
+@keyframes lidLaunch{0%{transform:translate(0,0) rotate(0)}45%{transform:translate(8px,-24px) rotate(22deg)}100%{transform:translate(34px,-75px) rotate(48deg);opacity:0}}
+@keyframes bowLift{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-34px) scale(1.3);opacity:0}}
+.scene.cinematic-opening:before{z-index:18;content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 74%,#fff1c9aa 0%,#f7d99442 18%,#09152300 62%);animation:sceneBloom 1.85s ease-out both}
+.scene.cinematic-opening .tree{animation:treeRespond 1.8s ease-in-out}
+.scene.cinematic-opening .tree-star{filter:brightness(2.5);text-shadow:0 0 18px #fff,0 0 70px #ffe8a8}
+@keyframes sceneBloom{0%{opacity:0;transform:scale(.65)}35%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes treeRespond{0%,100%{filter:drop-shadow(0 18px 22px #061c1a88) drop-shadow(0 0 40px #c9f2ce48)}40%{filter:brightness(1.35) drop-shadow(0 0 75px #ffe7a0aa)}}
+.gift-sparkle-layer{position:absolute;inset:0;z-index:29;pointer-events:none;overflow:hidden}
+.gift-sparkle-layer i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#fff2c7;box-shadow:0 0 12px 4px #ffe7a6;animation:sparkRise 1.5s var(--delay) ease-out forwards}
+@keyframes sparkRise{0%{opacity:0;transform:translate(0,0) scale(.2)}18%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-125px) scale(0)}}
+.gift.opened .gift-lid{transform:translate(10px,-24px) rotate(32deg)}
+.director-preview{display:inline-flex;align-items:center;justify-content:center;margin:0 0 8px;padding:7px 10px;border:1px solid #e8ce8c88;background:#14273b;color:#f5dca2;font:9px "DM Mono",monospace;letter-spacing:1.3px;cursor:pointer}
+.director-panel{color:#dbe9e9}.director-panel>p{color:#9eb8bb;font-size:13px;line-height:1.6}.director-eyebrow{font:10px "DM Mono",monospace!important;letter-spacing:1.4px;color:#9cebd8!important}.director-panel h3{font:28px Georgia,serif;color:#f4e6c6;margin:5px 0}.director-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}.director-actions button,.director-dialogue{display:flex;flex-direction:column;gap:6px;text-align:left;padding:13px;border:1px solid #8bb7b266;background:linear-gradient(145deg,#183247,#0d1d30);color:#eaf4ed;cursor:pointer}.director-actions button:hover,.director-dialogue:hover{border-color:#e7ce91;transform:translateY(-2px)}.director-actions small{font:9px "DM Mono",monospace;color:#d7bd83}.director-dialogue{width:100%;display:block;text-align:center;font:10px "DM Mono",monospace;letter-spacing:1.2px;color:#e6d19d}
+.personal-finale p{margin:0 0 17px}
+@media(prefers-reduced-motion:reduce){.gift.opening,.gift.opening .gift-box,.gift.opening .gift-lid,.gift.opening .gift-bow,.scene.cinematic-opening:before,.scene.cinematic-opening .tree,.gift-sparkle-layer i{animation:none!important}}

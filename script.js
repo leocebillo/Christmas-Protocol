@@ -166,6 +166,30 @@ const giftSchedule = [
   { id: "reasons", day: 24, date: "THU · DEC 24", title: "Little Reasons", label: "LITTLE REASONS" },
   { id: "final", day: 25, date: "FRI · DEC 25", title: "The Last Present", label: "THE LAST PRESENT" }
 ];
+
+// Private owner preview: add ?director=1 to the URL to inspect every delivery.
+const directorMode = new URLSearchParams(window.location.search).get("director") === "1";
+if (directorMode) {
+  const directorButton = $("director-preview");
+  directorButton.classList.remove("hidden");
+  directorButton.addEventListener("click", openDirectorPanel);
+}
+function openDirectorPanel() {
+  const panel = document.createElement("div");
+  panel.className = "director-panel";
+  panel.innerHTML = `<p class="director-eyebrow">PRIVATE OPERATOR CONSOLE</p><h3>Delivery preview</h3><p>Preview any present without changing its public release date.</p><div class="director-actions">${giftSchedule.map((item) => `<button type="button" data-preview-gift="${item.id}"><b>${item.title}</b><small>${item.date}</small></button>`).join("")}</div><button class="director-dialogue" type="button">REPLAY INTRO DIALOGUE</button>`;
+  panel.querySelectorAll("[data-preview-gift]").forEach((button) => button.addEventListener("click", () => {
+    closeModal();
+    const id = button.dataset.previewGift;
+    playUiSound("gift");
+    launchGift(id, true);
+  }));
+  panel.querySelector(".director-dialogue").addEventListener("click", () => {
+    closeModal(); dialogueIndex = 0; showScreen("intro"); renderDialogue();
+  });
+  openModal("OPERATOR ACCESS · PRIVATE", "All deliveries", panel, "CLOSE CONSOLE");
+}
+
 function holidayYear(now = new Date()) {
   return now.getFullYear();
 }
@@ -299,9 +323,15 @@ function showLetter() {
 }
 function showFinalGift() {
   const final = document.createElement("div");
-  final.className = "christmas-reveal-note";
-  final.innerHTML = `<div class="final-star">✧</div><p>Riah, I hope Christmas brings you the kind of happiness that stays with you after the lights come down. I hope the next year gives you new places to see, games to get ridiculously invested in, people who make you laugh, and quiet days where everything feels a little lighter.</p><p>Thank you for the calls, the random games, the scares, the laughs, and all the time we chose to spend together. I don't want to turn this into some huge speech. I just want you to know that you became someone I genuinely look forward to, and that the moments we've shared have a place with me.</p><p>If this little world did one thing, I hope it reminded you that you're appreciated, that you deserve good things, and that there are people who are glad you're here.</p><p>And for the record: next time we play something scary, I might actually stay in the room. No promises.</p><div class="letter-signoff">Merry Christmas,<br><span>Leo ♡</span></div>`;
-  openModal("DECEMBER 25 · FINAL DELIVERY", "Merry Christmas", final, "KEEP THIS ONE ✦");
+  final.className = "christmas-reveal-note personal-finale";
+  final.innerHTML = `<div class="final-star">✧</div>
+    <p>We spent 5 months tg and I screwed it all up by saying something I still regret. Everyday we aren’t otp, everyday I don’t get to spend with you, every time I don’t see your smile, hear your laugh, or get to be the one you smile about—hurts. Even after breaking up, I haven’t loved you less. I know you say I’m an asshole or think I’m a douche, but I guess I just fell back to hating myself and took it out on you.. constantly. You genuinely seem to think I don’t love you or don’t feel the same about you anymore, well this should be proof I do love. I spent 3 days perfecting this as best as I could for you and I genuinely hope you love it because it’s made from scratch by me. I do love you Riah, I care about you Riah, I regret being the reason we broke up, I regret every bad I’ve done to you.</p>
+    <p>I miss the small, ordinary parts most: hearing your voice, getting distracted in the middle of a game because we started laughing, telling you something random because you were the person I wanted to tell. I miss having you close in all those little ways that probably looked unremarkable from the outside but meant everything to me.</p>
+    <p>I know a message or a pretty little Christmas world can't undo the things I said or the ways I made you feel. I don't expect it to. I just wanted to make something with care, to say what I haven't always known how to say properly, and to remind you that the good memories were real to me. You were never just another person to pass the time with.</p>
+    <p>You deserve patience, softness, honesty, and someone who makes you feel safe being yourself. I wish I had given you more of that when it mattered. I'm trying to understand where I went wrong instead of making excuses for it. If there's ever room for us to find our way back to something good, I'd be grateful to take it slowly and show you through my actions. And if all you take from this is a smile today, I hope it's a big one.</p>
+    <p>Thank you for being Riah. For your laugh, your little habits, your company, the games, the calls, the chaos, and every moment that became a favourite without either of us planning it. I still think you're incredibly special, and I hope life is gentle with you. You deserve so many lovely things.</p>
+    <div class="letter-signoff">Merry Christmas, Riah.<br><span>With all my care, Leo ♡</span></div>`;
+  openModal("DECEMBER 25 · FINAL DELIVERY", "For you, Riah", final, "KEEP THIS ONE ✦");
 }
 
 
@@ -346,29 +376,55 @@ function showLockedGift(item) {
   message.appendChild(wait);
 }
 
+function launchGift(id, preview = false) {
+  const item = giftSchedule.find((entry) => entry.id === id);
+  if (!item) return;
+  if (!preview && new Date() < releaseAt(item.day)) { showLockedGift(item); return; }
+  const gift = document.querySelector(`[data-gift="${id}"]`);
+  const scene = $("scene");
+  if (gift) {
+    gift.classList.remove("opened", "opening");
+    void gift.offsetWidth;
+    gift.classList.add("opening");
+  }
+  scene.classList.remove("cinematic-opening");
+  void scene.offsetWidth;
+  scene.classList.add("cinematic-opening");
+  const flash = $("gift-flash");
+  flash.classList.remove("flash"); void flash.offsetWidth; flash.classList.add("flash");
+  createGiftSparkles(scene);
+  playUiSound("gift");
+  window.setTimeout(() => {
+    if (gift) { gift.classList.remove("opening"); gift.classList.add("opened"); }
+    if (id === "memory") showLittleThings();
+    else if (id === "game") { quizIndex = 0; quizScore = 0; showQuiz(); }
+    else if (id === "letter") showLetter();
+    else if (id === "reasons") showLittleReasons();
+    else showFinalGift();
+    scene.classList.remove("cinematic-opening");
+  }, 1900);
+}
+function createGiftSparkles(scene) {
+  const layer = document.createElement("div");
+  layer.className = "gift-sparkle-layer";
+  for (let i = 0; i < 34; i += 1) {
+    const spark = document.createElement("i");
+    spark.style.setProperty("--x", `${18 + Math.random() * 64}%`);
+    spark.style.setProperty("--y", `${35 + Math.random() * 42}%`);
+    spark.style.setProperty("--delay", `${Math.random() * 420}ms`);
+    spark.style.setProperty("--drift", `${(Math.random() - .5) * 180}px`);
+    layer.appendChild(spark);
+  }
+  scene.appendChild(layer);
+  window.setTimeout(() => layer.remove(), 2100);
+}
 document.querySelectorAll(".gift").forEach((gift) => {
   gift.addEventListener("click", () => {
-    if (gift.classList.contains("opening")) return;
     startMusic();
     const item = giftSchedule.find((entry) => entry.id === gift.dataset.gift);
     if (!item) return;
     if (new Date() < releaseAt(item.day)) { showLockedGift(item); return; }
-    playUiSound("gift");
-    gift.classList.remove("opened");
-    gift.classList.add("opening");
-    const flash = $("gift-flash");
-    flash.classList.remove("flash");
-    void flash.offsetWidth;
-    flash.classList.add("flash");
-    window.setTimeout(() => {
-      gift.classList.remove("opening");
-      gift.classList.add("opened");
-      if (item.id === "memory") showLittleThings();
-      else if (item.id === "game") { quizIndex = 0; quizScore = 0; showQuiz(); }
-      else if (item.id === "letter") showLetter();
-      else if (item.id === "reasons") showLittleReasons();
-      else showFinalGift();
-    }, 850);
+    launchGift(item.id);
   });
 });
 
