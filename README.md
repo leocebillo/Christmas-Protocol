@@ -1,4 +1,4 @@
-# Operation Christmas — Riah Edition
+# Operation Christmas
 
 A small interactive Christmas world built with HTML, CSS and vanilla JavaScript. It is a static site and can be hosted directly on GitHub Pages.
 
