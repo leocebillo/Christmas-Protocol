@@ -1,2 +1,2 @@
-# Operation Christmas — Riah Edition
+# Operation Christmas
 No secrets spilled.
