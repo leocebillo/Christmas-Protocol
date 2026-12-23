@@ -1,134 +1,227 @@
-/* Operation Christmas */
-document.title = "Operation Christmas";
+/* Operation Christmas — the little holiday subsystem. */
+const $ = (id) => document.getElementById(id);
 const screens = ["boot", "intro", "world"];
-const show = id => screens.forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
-const $ = id => document.getElementById(id);
+const showScreen = (id) => screens.forEach((screen) => $(screen).classList.toggle("hidden", screen !== id));
 
 const bootLines = [
   "POWERING J.A.R.V.I.S. CORE...",
   "Establishing holographic projection link... CONNECTED",
   "Calibrating environmental sensors........ OK",
-  "Mapping local atmospheric conditions..... SNOW DETECTED",
-  "Loading seasonal subroutines.............",
-  "Christmas lights controller.............. ONLINE",
-  "Encrypted memory archive................. UNLOCKED",
-  "<span class='warning'>NOTICE: unusual emotional activity detected.</span>",
-  "Cross-referencing sentimental anomalies..",
-  "Preparing personal report................ READY",
-  "Awaiting operator authorization..."
+  "Mapping local atmospheric conditions..... STABLE",
+  "Verifying operator credentials........... CONFIRMED",
+  "Checking scheduled tasks................. 04 FOUND",
+  "Encrypted payload........................ SEALED",
+  "<span class='warning'>NOTICE: one instruction requires operator approval.</span>",
+  "Running final diagnostics.................",
+  "All systems standing by."
 ];
 let bootIndex = 0;
 function bootNext() {
   if (bootIndex < bootLines.length) {
-    const p = document.createElement("p");
-    p.innerHTML = "> " + bootLines[bootIndex++];
-    $("boot-lines").appendChild(p);
-    $("progress-fill").style.width = `${bootIndex / bootLines.length * 100}%`;
-    setTimeout(bootNext, 720 + (bootIndex % 3) * 170);
-  } else setTimeout(() => { show("intro"); renderDialogue(); }, 1450);
+    const line = document.createElement("p");
+    line.innerHTML = "> " + bootLines[bootIndex++];
+    $("boot-lines").appendChild(line);
+    $("progress-fill").style.width = `${(bootIndex / bootLines.length) * 100}%`;
+    window.setTimeout(bootNext, 760 + (bootIndex % 3) * 190);
+  } else {
+    window.setTimeout(() => { showScreen("intro"); renderDialogue(); }, 1100);
+  }
 }
-setTimeout(bootNext, 1100);
+window.setTimeout(bootNext, 950);
 
+// The opening stays deliberately vague. The reveal only happens on the final line.
 const dialogue = [
-  { who: "JARVIS", text: "Good evening. I have prepared your Christmas report. Several important developments require your attention." },
-  { who: "JARVIS", text: "First, the seasonal forecast predicts snow, a high probability of festive cheer, and—" },
-  { who: "LEO", text: "AYO, JARVIS. HOLD ON." },
-  { who: "JARVIS", text: "Sir? I was in the middle of my report." },
-  { who: "LEO", text: "I know, I know. But we're doing something different today. There's someone I wanted to make something special for." },
-  { who: "LEO", text: "Not just another present. A little place she can explore, open things, and find some moments that mean something to me." },
-  { who: "JARVIS", text: "Understood. A personalized Christmas experience. Shall I initiate the protocol?" },
-  { who: "LEO", text: "Yeah. Let's make her Christmas a little more special." },
-  { who: "JARVIS", text: "As you wish, sir. Initiating Christmas Protocol." }
+  { who: "JARVIS", text: "Sir, I have detected an item in the queue that does not match any of our usual operations." },
+  { who: "JARVIS", text: "Its contents are encrypted. The only instruction is to wait for your signal." },
+  { who: "LEO", text: "Yeah, that's intentional. Don't read the details out loud." },
+  { who: "JARVIS", text: "Understood. Shall I run a systems check?" },
+  { who: "LEO", text: "Check the atmosphere, lights, sound... all of it. Make sure everything's ready." },
+  { who: "JARVIS", text: "All systems nominal. I detect four scheduled releases, each tied to a different date." },
+  { who: "LEO", text: "Good. No spoilers. Let's keep the rest classified until the right time." },
+  { who: "JARVIS", text: "Acknowledged. Shall I initiate?" },
+  { who: "LEO", text: "Alright, Jarvis. Christmas Protocol." },
+  { who: "JARVIS", text: "Christmas Protocol accepted. Bringing the environment online." }
 ];
-let dialogueIndex = 0, typingTimer = null;
+let dialogueIndex = 0;
+let typingTimer = null;
+let soundContext = null;
+let lastBlipAt = 0;
+
+function getAudioContext() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return null;
+  soundContext = soundContext || new AudioContext();
+  if (soundContext.state === "suspended") soundContext.resume();
+  return soundContext;
+}
+
+// Short original 8-bit voice ticks: low, filtered and mechanical for JARVIS;
+// brighter and a little rougher for Leo. They are cues, not spoken dialogue.
+function voiceBlip(who) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  if (now - lastBlipAt < (who === "LEO" ? 0.065 : 0.085)) return;
+  lastBlipAt = now;
+  const osc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+  const isLeo = who === "LEO";
+  osc.type = isLeo ? "square" : "triangle";
+  osc.frequency.setValueAtTime(isLeo ? 520 : 285, now);
+  osc.frequency.exponentialRampToValueAtTime(isLeo ? 390 : 205, now + 0.045);
+  filter.type = "lowpass";
+  filter.frequency.value = isLeo ? 1850 : 1050;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(isLeo ? 0.025 : 0.018, now + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + (isLeo ? 0.052 : 0.065));
+  osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.07);
+}
+
 function renderDialogue() {
   const line = dialogue[dialogueIndex];
   const isLeo = line.who === "LEO";
-  const avatar = $("leo-avatar"), hud = document.querySelector(".jarvis-hud");
+  const stage = document.querySelector(".dialogue-stage");
+  const avatar = $("leo-avatar");
+  const hud = document.querySelector(".jarvis-hud");
+  const speech = $("speech");
   avatar.classList.toggle("hidden", !isLeo);
   avatar.classList.toggle("leo-enter", isLeo && dialogueIndex === 2);
   hud.classList.toggle("hud-attending", isLeo);
   hud.classList.toggle("hud-speaking", !isLeo);
-  document.querySelector(".speaker").textContent = line.who;
+  stage.classList.toggle("leo-speaking", isLeo);
+  stage.classList.toggle("jarvis-speaking", !isLeo);
+  speech.dataset.speaker = line.who;
+  $("speaker-name").textContent = line.who;
+  $("speaker-role").textContent = isLeo ? "OPERATOR // LEO" : "PERSONAL ASSISTANT";
   const target = $("dialogue-text");
   target.textContent = "";
   clearInterval(typingTimer);
   let i = 0;
-  typingTimer = setInterval(() => {
-    target.textContent += line.text[i++] || "";
-    if (i > line.text.length) clearInterval(typingTimer);
-  }, 22);
-  $("next-line").textContent = dialogueIndex === dialogue.length - 1 ? "INITIATE ✦" : "CONTINUE ▶";
+  typingTimer = window.setInterval(() => {
+    if (i < line.text.length) {
+      target.textContent += line.text[i];
+      if (line.text[i] !== " " && i % (isLeo ? 2 : 3) === 0) voiceBlip(line.who);
+      i += 1;
+    } else {
+      clearInterval(typingTimer);
+    }
+  }, isLeo ? 27 : 31);
+  $("next-line").textContent = dialogueIndex === dialogue.length - 1 ? "AUTHORIZE ✦" : "CONTINUE  ▶";
 }
+
 $("next-line").addEventListener("click", () => {
   startMusic();
-  playUiSound("tap");
-  dialogueIndex++;
-  if (dialogueIndex >= dialogue.length) { revealWorld(); return; }
-  renderDialogue();
+  voiceBlip(dialogue[dialogueIndex].who);
+  dialogueIndex += 1;
+  if (dialogueIndex >= dialogue.length) revealWorld();
+  else renderDialogue();
 });
 
 function revealWorld() {
   document.querySelector(".jarvis-hud").classList.remove("hud-speaking", "hud-attending");
   $("intro").classList.add("protocol-shutdown");
-  setTimeout(() => {
-    show("world");
-    const world = $("world"), scene = $("scene");
-    world.classList.add("world-awakening");
+  playUiSound("reveal");
+  window.setTimeout(() => {
+    showScreen("world");
+    const scene = $("scene");
+    $("world").classList.add("world-awakening");
     scene.classList.add("world-reveal");
     scene.animate(
-      [{ opacity: 0, transform: "scale(.78) translateY(30px)", filter: "blur(15px) brightness(1.8)" },
-       { opacity: 1, transform: "scale(1) translateY(0)", filter: "blur(0) brightness(1)" }],
+      [
+        { opacity: 0, transform: "scale(.78) translateY(30px)", filter: "blur(15px) brightness(1.8)" },
+        { opacity: 1, transform: "scale(1) translateY(0)", filter: "blur(0) brightness(1)" }
+      ],
       { duration: 2600, easing: "cubic-bezier(.16,1,.3,1)" }
     );
     startSnow();
-    setTimeout(() => { $("world-leo").classList.add("walk-in"); }, 2100);
-    setTimeout(() => world.classList.remove("world-awakening"), 3200);
+    window.setTimeout(() => $("world-leo").classList.add("walk-in"), 2100);
+    window.setTimeout(() => $("world").classList.remove("world-awakening"), 3200);
+    updateGiftStates();
   }, 1050);
 }
+
 let snowStarted = false;
 function startSnow() {
   if (snowStarted) return;
   snowStarted = true;
   const scene = $("scene");
-  setInterval(() => {
-    const f = document.createElement("span");
-    f.className = "snowflake"; f.textContent = Math.random() > .8 ? "✧" : "•";
-    f.style.left = Math.random() * 100 + "%";
-    f.style.fontSize = (5 + Math.random() * 10) + "px";
-    f.style.animationDuration = (6 + Math.random() * 7) + "s";
-    scene.appendChild(f); setTimeout(() => f.remove(), 14000);
+  window.setInterval(() => {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = Math.random() > 0.82 ? "✧" : "•";
+    flake.style.left = `${Math.random() * 100}%`;
+    flake.style.fontSize = `${5 + Math.random() * 10}px`;
+    flake.style.animationDuration = `${6 + Math.random() * 7}s`;
+    scene.appendChild(flake);
+    window.setTimeout(() => flake.remove(), 14000);
   }, 240);
 }
 
+const giftSchedule = [
+  { id: "memory", day: 22, date: "TUE · DEC 22", title: "Little Things", label: "LITTLE THINGS" },
+  { id: "game", day: 23, date: "WED · DEC 23", title: "Side Quest", label: "SIDE QUEST" },
+  { id: "letter", day: 24, date: "THU · DEC 24", title: "A Note for You", label: "A NOTE FOR YOU" },
+  { id: "final", day: 25, date: "FRI · DEC 25", title: "The Last Present", label: "CHRISTMAS DAY" }
+];
+function holidayYear(now = new Date()) {
+  return now.getFullYear();
+}
+function releaseAt(day, now = new Date()) {
+  return new Date(holidayYear(now), 11, day, 0, 0, 0, 0);
+}
+function formatRelease(day) {
+  return new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(releaseAt(day));
+}
 function updateCountdown() {
   const now = new Date();
-  let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
-  if (now >= target) target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
-  const diff = Math.max(0, target - now);
-  const units = [Math.floor(diff / 86400000), Math.floor(diff / 3600000) % 24, Math.floor(diff / 60000) % 60, Math.floor(diff / 1000) % 60];
-  ["days", "hours", "minutes", "seconds"].forEach((id, i) => $(id).textContent = String(units[i]).padStart(2, "0"));
-  const final = document.querySelector('[data-gift="final"]');
-  const unlocked = now.getMonth() === 11 && now.getDate() >= 25;
-  final.classList.toggle("unlocked", unlocked);
-  $("lock-label").textContent = unlocked ? "READY TO OPEN" : "UNLOCKS ON CHRISTMAS";
+  const isChristmasDay = now.getMonth() === 11 && now.getDate() === 25;
+  let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0, 0);
+  if (now >= target && !isChristmasDay) target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0, 0);
+  const diff = isChristmasDay ? 0 : Math.max(0, target - now);
+  const units = [
+    Math.floor(diff / 86400000),
+    Math.floor(diff / 3600000) % 24,
+    Math.floor(diff / 60000) % 60,
+    Math.floor(diff / 1000) % 60
+  ];
+  ["days", "hours", "minutes", "seconds"].forEach((id, index) => {
+    $(id).textContent = String(units[index]).padStart(2, "0");
+  });
+  $("countdown-label").textContent = isChristmasDay ? "MERRY CHRISTMAS" : "CHRISTMAS ARRIVES IN";
 }
-updateCountdown(); setInterval(updateCountdown, 1000);
+function updateGiftStates() {
+  const now = new Date();
+  giftSchedule.forEach((item) => {
+    const button = document.querySelector(`[data-gift="${item.id}"]`);
+    const isAvailable = now >= releaseAt(item.day, now);
+    button.classList.toggle("is-locked", !isAvailable);
+    button.classList.toggle("is-available", isAvailable);
+    const status = button.querySelector(".gift-status");
+    status.textContent = isAvailable ? "AVAILABLE" : `OPENS ${item.date}`;
+    button.setAttribute("aria-label", isAvailable ? `Open ${item.title}` : `${item.title}, opens ${formatRelease(item.day)}`);
+  });
+  const final = document.querySelector('[data-gift="final"]');
+  final.classList.toggle("unlocked", now >= releaseAt(25, now));
+}
+updateCountdown();
+updateGiftStates();
+window.setInterval(() => { updateCountdown(); updateGiftStates(); }, 1000);
 
 const modal = $("modal");
 const modalContent = $("modal-content");
-let memoryIndex = 0, currentGift = "";
-const memoryPages = [
-  { date: "A CALL THAT STUCK", title: "High Rise Rush", copy: "I told you I didn't really play new games. Then we played High Rise Rush together, and somehow I started opening it whenever I had time to pass — because it reminded me of you.", note: "Funny how a random game can become a little reminder of someone." },
-  { date: "ONE OF THOSE NIGHTS", title: "Running around in UBG", copy: "We called, played UBG, talked about whatever came to mind, ran around and fought other players. Nothing had to be planned. I just liked spending that time with you.", note: "It didn't need to be a big moment to become one I kept." },
-  { date: "THE LITTLE THINGS", title: "A feeling I didn't expect", copy: "Somewhere between the ordinary messages and everyday conversations, you made me feel something I hadn't felt in a long time — and something entirely new.", note: "This one is hard to put into words, but I didn't want to leave it out." }
-];
-
-function openModal(kicker, title, content, button = "KEEP EXPLORING ✦") {
+let quizIndex = 0;
+let quizScore = 0;
+let selectedConstellation = -1;
+function openModal(kicker, title, content, buttonText = "CLOSE ✦") {
   $("modal-kicker").textContent = kicker;
   $("modal-title").textContent = title;
-  modalContent.textContent = content;
-  $("modal-next").textContent = button;
+  modalContent.innerHTML = "";
+  if (typeof content === "string") modalContent.textContent = content;
+  else modalContent.appendChild(content);
+  $("modal-next").textContent = buttonText;
+  $("modal-next").disabled = false;
   $("modal-next").onclick = closeModal;
   modal.classList.remove("hidden");
   modal.querySelector(".modal-card").animate(
@@ -137,27 +230,23 @@ function openModal(kicker, title, content, button = "KEEP EXPLORING ✦") {
   );
 }
 
-function showMemory() {
-  const page = memoryPages[memoryIndex];
-  $("modal-kicker").textContent = `MEMORY ALBUM · ${String(memoryIndex + 1).padStart(2, "0")} / 03`;
-  $("modal-title").textContent = page.title;
-  modalContent.innerHTML = `
-    <div class="scrapbook-page">
-      <div class="scrapbook-date">${page.date}</div>
-      <div class="scrapbook-stamp">✦</div>
-      <p>${page.copy}</p>
-      <div class="scrapbook-note">${page.note}</div>
-      <div class="page-number">${String(memoryIndex + 1).padStart(2, "0")}</div>
-    </div>`;
-  $("modal-next").textContent = memoryIndex === memoryPages.length - 1 ? "CLOSE THE ALBUM" : "TURN THE PAGE →";
-  $("modal-next").onclick = () => {
-    if (memoryIndex < memoryPages.length - 1) {
-      const pageElement = modalContent.querySelector(".scrapbook-page");
-      pageElement.classList.add("page-turn");
-      setTimeout(() => { memoryIndex += 1; showMemory(); }, 220);
-    } else closeModal();
-  };
-  modal.classList.remove("hidden");
+const littleThings = [
+  { name: "High Rise Rush", title: "The game I said I didn't play", copy: "I told you I wasn't really someone who played new games. Then we tried High Rise Rush together, and somehow it became a game I opened when I had a little time to pass. It started reminding me of that call with you." },
+  { name: "UBG", title: "Just running around", copy: "We called, played UBG, talked about whatever came to mind, ran around and fought other players. Nothing had to be planned. I just liked spending that time with you." },
+  { name: "The feeling", title: "A little harder to explain", copy: "Somewhere between the ordinary messages and everyday conversations, you made me feel something I hadn't felt in a long time — and something entirely new. I wanted you to know that the little moments stayed with me." }
+];
+function showLittleThings() {
+  const wrap = document.createElement("div");
+  wrap.className = "constellation-panel";
+  wrap.innerHTML = `<p class="constellation-intro">Some moments don't look important while they're happening. Tap a signal and see what stayed with me.</p><div class="memory-constellation">${littleThings.map((item, index) => `<button class="memory-node" data-node="${index}"><span>0${index + 1}</span><b>${item.name}</b></button>`).join("")}</div><div class="signal-detail" aria-live="polite"><span class="signal-overline">SELECT A SIGNAL</span><h3>A small thing worth keeping</h3><p>Three little moments are waiting here.</p></div>`;
+  const detail = wrap.querySelector(".signal-detail");
+  wrap.querySelectorAll(".memory-node").forEach((button) => button.addEventListener("click", () => {
+    const item = littleThings[Number(button.dataset.node)];
+    wrap.querySelectorAll(".memory-node").forEach((node) => node.classList.toggle("active", node === button));
+    detail.innerHTML = `<span class="signal-overline">SIGNAL ${button.dataset.node.padStart(2, "0")}</span><h3>${item.title}</h3><p>${item.copy}</p>`;
+    playUiSound("tap");
+  }));
+  openModal("PERSONAL ARCHIVE · 01", "Little Things", wrap, "THAT WAS NICE ✦");
 }
 
 const quizQuestions = [
@@ -165,27 +254,27 @@ const quizQuestions = [
   { question: "What did our UBG calls usually turn into?", answers: ["A serious tournament", "Talking, running around and fighting players", "A cooking lesson"], correct: 1, response: "That was the fun of it. We could just be silly and enjoy the call." },
   { question: "What made those ordinary messages matter?", answers: ["The perfect timing", "A long checklist", "You made me feel something new"], correct: 2, response: "That's the one. Sometimes the little things say the most." }
 ];
-let quizIndex = 0, quizScore = 0;
 function showQuiz() {
-  const q = quizQuestions[quizIndex];
-  $("modal-kicker").textContent = `A LITTLE SIDE QUEST · ${quizIndex + 1} / ${quizQuestions.length}`;
+  const question = quizQuestions[quizIndex];
+  $("modal-kicker").textContent = `SIDE QUEST · ${quizIndex + 1} / ${quizQuestions.length}`;
   $("modal-title").textContent = "How well do you remember?";
-  modalContent.innerHTML = `<div class="quiz-card"><p class="quiz-question">${q.question}</p><div class="quiz-answers">${q.answers.map((answer, i) => `<button class="quiz-answer" data-answer="${i}">${answer}</button>`).join("")}</div><p class="quiz-feedback" aria-live="polite"></p></div>`;
+  modalContent.innerHTML = `<div class="quiz-card"><p class="quiz-question">${question.question}</p><div class="quiz-answers">${question.answers.map((answer, index) => `<button class="quiz-answer" data-answer="${index}">${answer}</button>`).join("")}</div><p class="quiz-feedback" aria-live="polite"></p></div>`;
   $("modal-next").textContent = "CHOOSE AN ANSWER";
   $("modal-next").disabled = true;
-  modalContent.querySelectorAll(".quiz-answer").forEach(button => button.addEventListener("click", () => {
-    if (modalContent.querySelector(".quiz-answer[disabled]")) return;
+  modalContent.querySelectorAll(".quiz-answer").forEach((button) => button.addEventListener("click", () => {
+    if (modalContent.querySelector(".quiz-answer:disabled")) return;
     const chosen = Number(button.dataset.answer);
-    const correct = chosen === q.correct;
+    const correct = chosen === question.correct;
     if (correct) quizScore += 1;
     modalContent.querySelectorAll(".quiz-answer").forEach((answer, index) => {
       answer.disabled = true;
-      if (index === q.correct) answer.classList.add("is-correct");
+      if (index === question.correct) answer.classList.add("is-correct");
       else if (index === chosen) answer.classList.add("is-wrong");
     });
-    modalContent.querySelector(".quiz-feedback").textContent = (correct ? "You got it. " : "Not quite — ") + q.response;
+    modalContent.querySelector(".quiz-feedback").textContent = `${correct ? "You got it. " : "Not quite — "}${question.response}`;
     $("modal-next").disabled = false;
     $("modal-next").textContent = quizIndex === quizQuestions.length - 1 ? "SEE YOUR RESULT ✦" : "NEXT QUESTION →";
+    playUiSound(correct ? "success" : "tap");
   }));
   $("modal-next").onclick = () => {
     if (quizIndex < quizQuestions.length - 1) { quizIndex += 1; showQuiz(); }
@@ -201,14 +290,17 @@ function showQuizResult() {
   $("modal-next").textContent = "PLAY AGAIN";
   $("modal-next").onclick = () => { quizIndex = 0; quizScore = 0; showQuiz(); };
 }
-
 function showLetter() {
-  $("modal-kicker").textContent = "SEALED WITH A LITTLE LOVE";
-  $("modal-title").textContent = "A note from Leo";
-  modalContent.innerHTML = `<div class="letter-paper"><div class="letter-rule">✦ &nbsp; A LITTLE NOTE &nbsp; ✦</div><p>I wanted to make you a little place you could visit and find pieces of the moments that stayed with me.</p><p>Some memories are big. Some are just us playing a random game, talking, or finding a reason to stay on the call a little longer. But the small ones count too.</p><p>I'm glad those moments happened, and I'm glad our paths crossed. I hope this little world gives you a reason to smile whenever you visit it.</p><div class="letter-signoff">With care,<br><span>Leo ♡</span></div></div>`;
-  $("modal-next").textContent = "FOLD THE NOTE ✦";
-  $("modal-next").onclick = closeModal;
-  modal.classList.remove("hidden");
+  const paper = document.createElement("div");
+  paper.className = "letter-paper";
+  paper.innerHTML = `<div class="letter-rule">✦ &nbsp; A LITTLE NOTE &nbsp; ✦</div><p>I wanted to make you a little place you could visit and find pieces of the moments that stayed with me.</p><p>Some memories are big. Some are just us playing a random game, talking, or finding a reason to stay on the call a little longer. But the small ones count too.</p><p>I'm glad those moments happened, and I'm glad our paths crossed. I hope this little corner gives you a reason to smile whenever you visit it.</p><div class="letter-signoff">With care,<br><span>Leo ♡</span></div>`;
+  openModal("SEALED WITH A LITTLE LOVE", "A note for you", paper, "FOLD THE NOTE ✦");
+}
+function showFinalGift() {
+  const final = document.createElement("div");
+  final.className = "christmas-reveal-note";
+  final.innerHTML = `<div class="final-star">✧</div><p>I hope the next year gives you reasons to laugh until your cheeks hurt, little adventures worth retelling, and ordinary days that turn out better than expected.</p><p>Thank you for the calls, the games, the random conversations, and the small moments that ended up meaning more than they probably looked like at the time.</p><p>I hope today is gentle with you. I hope you feel appreciated. And I hope this gives you one more reason to smile.</p><div class="letter-signoff">Merry Christmas,<br><span>Leo ♡</span></div>`;
+  openModal("DECEMBER 25 · FINAL DELIVERY", "Merry Christmas", final, "KEEP THIS ONE ✦");
 }
 
 function closeModal() {
@@ -216,52 +308,64 @@ function closeModal() {
   $("modal-next").disabled = false;
   $("modal-next").onclick = null;
 }
+function showLockedGift(item) {
+  const release = releaseAt(item.day);
+  const date = formatRelease(item.day);
+  const message = document.createElement("div");
+  message.className = "locked-delivery";
+  message.innerHTML = `<div class="locked-icon">◈</div><p>This delivery is still sealed.</p><p class="locked-date">SCHEDULED RELEASE · ${date.toUpperCase()}</p><p>Come back on the day. Some things are better opened at the right moment.</p>`;
+  openModal("DELIVERY QUEUED", "Not quite yet", message, "I'LL COME BACK ✦");
+  const remaining = Math.max(0, release - new Date());
+  const wait = document.createElement("p");
+  wait.className = "locked-countdown";
+  wait.textContent = remaining < 86400000 ? "Opening soon." : `A little more waiting — ${Math.ceil(remaining / 86400000)} day${Math.ceil(remaining / 86400000) === 1 ? "" : "s"} to go.`;
+  message.appendChild(wait);
+}
 
- document.querySelectorAll(".gift").forEach(gift => {
+document.querySelectorAll(".gift").forEach((gift) => {
   gift.addEventListener("click", () => {
     if (gift.classList.contains("opening")) return;
     startMusic();
+    const item = giftSchedule.find((entry) => entry.id === gift.dataset.gift);
+    if (!item) return;
+    if (new Date() < releaseAt(item.day)) { showLockedGift(item); return; }
     playUiSound("gift");
-    currentGift = gift.dataset.gift;
-    const isFinal = currentGift === "final";
-    const now = new Date();
-    const unlocked = now.getMonth() === 11 && now.getDate() >= 25;
-    if (isFinal && !unlocked) {
-      openModal("SAVED FOR DECEMBER 25", "This one is still wrapped", "I wanted to keep one surprise just for Christmas Day. No peeking yet — this little golden box is staying tied up until then. Come back when the day arrives. ✨", "I'LL COME BACK ✦");
-      return;
-    }
     gift.classList.remove("opened");
     gift.classList.add("opening");
     const flash = $("gift-flash");
     flash.classList.remove("flash");
     void flash.offsetWidth;
     flash.classList.add("flash");
-    setTimeout(() => {
+    window.setTimeout(() => {
       gift.classList.remove("opening");
       gift.classList.add("opened");
-      if (currentGift === "memory") { memoryIndex = 0; showMemory(); }
-      else if (currentGift === "game") { quizIndex = 0; quizScore = 0; showQuiz(); }
-      else if (currentGift === "letter") showLetter();
-      else if (currentGift === "final") openModal("THE CHRISTMAS PRESENT", "One last thing…", "This is where your Christmas Day surprise will go. Add the final video, message or experience here when you decide what you want her to open. ❤️", "CLOSE ✦");
-    }, 900);
+      if (item.id === "memory") showLittleThings();
+      else if (item.id === "game") { quizIndex = 0; quizScore = 0; showQuiz(); }
+      else if (item.id === "letter") showLetter();
+      else showFinalGift();
+    }, 850);
   });
 });
 
 $("close-modal").addEventListener("click", closeModal);
-modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
-document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
-/* Holiday recording: We Wish You a Merry Christmas, instrumental arrangement. */
+modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+
 const music = $("christmas-music");
-let musicStarted = false, musicOn = true;
+let musicStarted = false;
+let musicOn = true;
 async function startMusic() {
-  if (musicStarted) return;
-  music.volume = 0.42;
+  if (musicStarted && !music.paused) return;
+  music.volume = 0.38;
   try {
     await music.play();
-    musicStarted = true; musicOn = true; updateMusicButton();
+    musicStarted = true;
+    musicOn = true;
+    updateMusicButton();
   } catch (_) {
-    // Browser autoplay policy: the next explicit user gesture will retry.
     musicStarted = false;
+    musicOn = false;
+    updateMusicButton();
   }
 }
 function updateMusicButton() {
@@ -270,30 +374,42 @@ function updateMusicButton() {
   button.setAttribute("aria-pressed", String(musicOn));
 }
 $("music-toggle").addEventListener("click", async () => {
-  if (!musicStarted) { await startMusic(); return; }
+  if (!musicStarted || music.paused) {
+    await startMusic();
+    return;
+  }
   musicOn = !musicOn;
-  if (musicOn) { try { await music.play(); } catch (_) { musicOn = false; } }
+  if (musicOn) await startMusic();
   else music.pause();
   updateMusicButton();
 });
-// A best-effort autoplay attempt; the intro's first click is the reliable fallback.
-window.addEventListener("load", () => { music.volume = 0.42; music.play().then(() => { musicStarted = true; updateMusicButton(); }).catch(() => {}); }, { once: true });
+window.addEventListener("load", () => {
+  music.volume = 0.38;
+  music.play().then(() => { musicStarted = true; musicOn = true; updateMusicButton(); }).catch(() => {
+    musicOn = false;
+    updateMusicButton();
+  });
+}, { once: true });
 
-let sfxContext;
 function playUiSound(kind) {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return;
-  sfxContext = sfxContext || new AudioCtx();
-  if (sfxContext.state === "suspended") sfxContext.resume();
-  const now = sfxContext.currentTime;
-  const notes = kind === "gift" ? [72, 76, 79, 84, 88] : [76, 79];
-  notes.forEach((note, index) => {
-    const osc = sfxContext.createOscillator(), gain = sfxContext.createGain();
-    osc.type = "sine"; osc.frequency.value = 440 * Math.pow(2, (note - 69) / 12);
-    gain.gain.setValueAtTime(.0001, now + index * .065);
-    gain.gain.exponentialRampToValueAtTime(kind === "gift" ? .045 : .018, now + index * .065 + .018);
-    gain.gain.exponentialRampToValueAtTime(.0001, now + index * .065 + (kind === "gift" ? .7 : .18));
-    osc.connect(gain); gain.connect(sfxContext.destination);
-    osc.start(now + index * .065); osc.stop(now + index * .065 + .75);
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const patterns = {
+    tap: [659, 784],
+    gift: [523, 659, 784, 1047],
+    reveal: [392, 523, 659, 784, 1047],
+    success: [523, 659, 784, 988]
+  };
+  (patterns[kind] || patterns.tap).forEach((frequency, index) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(frequency, now + index * 0.075);
+    gain.gain.setValueAtTime(0.0001, now + index * 0.075);
+    gain.gain.exponentialRampToValueAtTime(kind === "reveal" ? 0.025 : 0.018, now + index * 0.075 + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.075 + 0.28);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now + index * 0.075); osc.stop(now + index * 0.075 + 0.3);
   });
 }

@@ -8,7 +8,6 @@
 .modal-backdrop{position:fixed;inset:0;background:#050a13c9;backdrop-filter:blur(9px);z-index:20;display:grid;place-items:center;padding:18px}.modal-card{position:relative;width:min(520px,100%);padding:35px;background:#f3f0e8;color:#1b2b39;border:5px solid #b9d0c7;box-shadow:12px 12px 0 #0005;animation:pop .25s ease-out}.modal-card h2{font:34px "Playfair Display",serif;margin:0 0 17px}.modal-card .eyebrow{color:#34796c}.modal-content{font-size:14px;line-height:1.8;color:#405365;white-space:pre-line}.close-modal{position:absolute;right:13px;top:9px;border:0;background:none;color:#304456;font-size:28px;cursor:pointer}.primary-button{margin-top:24px;border:0;background:#214e4b;color:#fff;padding:13px 18px;font:10px "DM Mono",monospace;letter-spacing:1px;cursor:pointer}.memory-count{font:10px "DM Mono",monospace;color:#438075;margin-top:18px}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}.snowflake{position:absolute;top:-15px;color:#fff;opacity:.75;pointer-events:none;animation:fall linear forwards;z-index:1}@keyframes fall{to{transform:translateY(110vh) translateX(30px);opacity:.1}}
 @media(max-width:600px){.terminal-body{padding:24px 18px}.dialogue-stage{gap:10px;min-height:440px;align-items:center}.character{transform:scale(.75);flex-basis:80px;margin:0 -12px}.pixel-leo{transform:scale(.7) translateY(30px);flex-basis:55px}.speech{padding:20px 17px;min-height:210px}.speech p{font-size:13px;min-height:120px}.intro-bottom{font-size:7px}.hud{align-items:flex-start}.brand b{font-size:9px}.brand small{font-size:7px}.countdown small{font-size:7px}.time-grid{gap:6px}.time-grid b{font-size:14px}.time-grid i{font-size:6px}.world-heading{margin:30px 0 10px}.world-heading>p:last-child{font-size:10px}.scene{height:440px;min-height:440px}.tree{transform:translateX(-50%) scale(.83);transform-origin:bottom center;bottom:11%}.gift-one{left:4%;bottom:18%}.gift-two{left:17%;bottom:5%}.gift-three{right:17%;bottom:5%}.gift-final{right:3%;bottom:18%}.gift small{font-size:6px}.gift-box{font-size:30px}.world-footer{font-size:6px;gap:12px}.modal-card{padding:29px 23px}.modal-card h2{font-size:29px}}
 
-/* Character artwork and optional original ambient soundtrack */
 .pixel-jarvis,.pixel-leo{display:flex;align-items:center;justify-content:center}
 .pixel-jarvis img{width:190px;height:230px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 20px #50e8ff4a)}
 .pixel-leo img{width:150px;height:230px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 12px 14px #0007)}
@@ -16,7 +15,6 @@
 .music-toggle[aria-pressed="true"]{background:#b8e9d51c;border-color:#a9f0d1}
 @media(max-width:600px){.pixel-jarvis img{width:145px;height:190px}.pixel-leo img{width:110px;height:190px}.character{flex-basis:80px}}
 
-/* JARVIS holographic HUD */
 .dialogue-stage{width:min(1050px,94vw);gap:clamp(14px,3vw,42px)}
 .jarvis-hud{flex:0 0 clamp(190px,28vw,310px);height:clamp(220px,34vw,330px);position:relative;display:grid;place-items:center;color:#6cf4f0;filter:drop-shadow(0 0 18px #45dce955);transition:opacity .4s,filter .4s}
 .jarvis-hud:before{content:"";position:absolute;inset:5%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#68f4ed 0deg 1deg,transparent 1deg 8deg);mask:radial-gradient(circle,transparent 58%,#000 59% 60%,transparent 61%);opacity:.45;animation:rotateHud 42s linear infinite}
@@ -47,7 +45,6 @@
 @keyframes shutdown{to{opacity:0;filter:brightness(4) blur(14px);transform:scale(1.04)}}
 @media(max-width:650px){.dialogue-stage{width:96vw;gap:5px;min-height:440px}.jarvis-hud{flex-basis:118px;height:180px;margin-left:-8px}.hud-data{font-size:5px}.hud-core i{font-size:4px}.pixel-leo{flex-basis:92px;height:205px;margin-right:-8px}.speech{padding:18px 14px;min-height:225px}.speech p{font-size:12px;min-height:135px}}
 
-/* Christmas-world pass: richer atmosphere, depth and present-opening motion. */
 .distant-lights{position:absolute;inset:0 0 22%;opacity:.6;background:radial-gradient(ellipse at 12% 48%,#f8d99b55 0 1px,transparent 3px),radial-gradient(ellipse at 83% 35%,#b8f0e655 0 1px,transparent 3px),radial-gradient(ellipse at 70% 70%,#f8d99b66 0 1px,transparent 3px);background-size:145px 105px,180px 130px,220px 150px;filter:blur(.3px);animation:distantTwinkle 4s ease-in-out infinite alternate}
 @keyframes distantTwinkle{to{opacity:.25;transform:translateY(-5px)}}
 .tree-rays{position:absolute;left:50%;bottom:9%;width:440px;height:430px;transform:translateX(-50%);background:conic-gradient(from 0deg,transparent,#f8df9b0b,transparent 12%,#b9f4dc0b,transparent 25%);filter:blur(9px);animation:rayTurn 35s linear infinite;pointer-events:none}
@@ -72,22 +69,14 @@
 .primary-button{background:linear-gradient(110deg,#214e4b,#32695d);box-shadow:0 5px 15px #214e4b33}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
-/* Cinematic character acting and the staged Christmas reveal. */
 .jarvis-hud{transform-origin:50% 50%;}
 .jarvis-hud.hud-speaking .hud-core{animation:coreSpeak .72s ease-in-out infinite alternate;}
-.jarvis-hud.hud-speaking 
 .jarvis-hud.hud-attending{transform:translateX(9px) rotate(-7deg) scale(.96);filter:drop-shadow(0 0 25px #72fff0a8);}
 .jarvis-hud.hud-attending .orbit-a{animation-duration:9s;}
-.jarvis-hud
-
-.hud-attending 
 @keyframes coreSpeak{to{box-shadow:0 0 42px #56fff0bb,inset 0 0 26px #56fff066;transform:scale(1.07)}}
-}
-}
 .pixel-leo.leo-enter{animation:leoEntrance .9s cubic-bezier(.16,1,.3,1) both;}
 @keyframes leoEntrance{from{opacity:0;transform:translate(105px,35px) scale(.82)}to{opacity:1;transform:translate(0,14px) scale(1)}}
 
-/* Tree reveal: ground glow, branches, star, lights, then gifts. */
 .world-reveal .tree{animation:treeRise 2.2s cubic-bezier(.16,1,.3,1) both,treeBreath 5s 2.2s ease-in-out infinite;}
 .world-reveal .tree-layer{transform-origin:50% 100%;animation:branchGrow 1.45s cubic-bezier(.2,.9,.25,1) both;}
 .world-reveal .l1{animation-delay:.45s}.world-reveal .l2{animation-delay:.78s}.world-reveal .l3{animation-delay:1.08s}
@@ -103,7 +92,6 @@
 @keyframes giftArrive{from{opacity:0;transform:translateY(55px) scale(.45)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes glowBloom{from{opacity:0;transform:translateX(-50%) scale(.2);filter:blur(8px)}to{opacity:1;transform:translateX(-50%) scale(1);filter:blur(35px)}}
 
-/* Leo walks into the completed winter scene and settles beside the tree. */
 .world-leo{position:absolute;z-index:4;left:-150px;bottom:11%;width:94px;height:155px;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 10px #0008);}
 .world-leo img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;}
 .world-leo.walk-in{opacity:1;animation:leoWalk 3.2s cubic-bezier(.2,.72,.25,1) forwards;}
@@ -111,7 +99,6 @@
 @keyframes leoWalk{0%{left:-120px;opacity:0}8%{opacity:1}70%{left:calc(50% - 185px)}100%{left:calc(50% - 185px);opacity:1}}
 @keyframes leoBob{to{transform:translateY(-5px)}}
 
-/* Presents are little wrapped boxes with a separate lid, ribbon and bow. */
 .gift{min-width:94px;gap:7px;}
 .gift-box{width:48px;height:39px;font-size:0;position:relative;display:block;filter:drop-shadow(0 6px 5px #0006);}
 .gift-box:before{content:"";position:absolute;left:3px;right:3px;bottom:0;height:29px;border:1px solid #ffffff55;border-radius:2px;background:linear-gradient(110deg,#a92f49,#e35d6b 48%,#8f203c);box-shadow:inset -7px -4px 0 #00000016;}
@@ -145,18 +132,10 @@
   .gift-box{transform:scale(.82);transform-origin:bottom center;margin-bottom:-4px;}
   .gift small{font-size:5.5px;}
 }
-.hud-speaking 
 .hud-speaking .hud-core:after{content:"";position:absolute;left:50%;top:66%;width:13px;height:2px;transform:translateX(-50%);background:#bafff4;box-shadow:0 0 8px #bafff4;animation:voiceBar .24s ease-in-out infinite alternate;}
 .hud-attending .hud-core:after{content:"";position:absolute;left:50%;top:66%;width:10px;height:2px;transform:translateX(-50%);background:#bafff4;opacity:.8;}
-46%{transform:translateX(-50%) scaleY(.12)}}
-@keyframes voiceBar{to{width:19px;transform:translateX(-50%) scaleY(2.2)}}
+@keyframes voiceBar{46%{transform:translateX(-50%) scaleY(.12)}to{width:19px;transform:translateX(-50%) scaleY(2.2)}}
 
-
-/* =========================================================
-   IMMERSIVE PASS — abstract J.A.R.V.I.S. core + full-scale world
-   ========================================================= */
-
-/* The AI is a visualization, never a face or letterform. */
 .dialogue-stage{width:min(1480px,96vw);min-height:min(680px,76svh);gap:clamp(24px,5vw,88px)}
 .jarvis-hud{flex-basis:clamp(300px,36vw,470px);height:clamp(300px,40vw,470px)}
 .hud-core{width:31%;height:31%;position:relative;overflow:hidden;border-radius:50%;background:
@@ -183,7 +162,6 @@
 .pixel-leo{flex-basis:clamp(130px,15vw,205px);height:clamp(250px,30vw,370px)}
 .intro-bottom{font-size:10px}
 
-/* Let the Christmas scene become the page, not a thumbnail inside it. */
 .world-screen{
   min-height:100svh;
   display:flex;
@@ -234,7 +212,6 @@
 .countdown small{font-size:9px}.time-grid{gap:clamp(10px,1.3vw,20px)}.time-grid b{font-size:clamp(18px,1.5vw,24px)}
 .music-toggle{font-size:9px;padding:8px 12px}
 
-/* On phones keep the scene large while preventing the tree and gifts colliding. */
 @media(max-width:700px){
   .dialogue-stage{width:96vw;min-height:520px;gap:4px}
   .jarvis-hud{flex-basis:118px;height:190px}
@@ -278,7 +255,6 @@
   box-shadow:0 0 14px #5df6e855;transform:none;opacity:1;
 }
 
-/* The tree has proper layered boughs now, with garlands running through it. */
 .tree{filter:drop-shadow(0 18px 22px #061c1a88) drop-shadow(0 0 34px #c9f2ce33)}
 .tree-layer{
   background:
@@ -319,7 +295,6 @@
   background-size:58px 62px,68px 72px,63px 67px,72px 74px,66px 70px;mix-blend-mode:screen;opacity:.9}
 .tree-glow{background:radial-gradient(ellipse,#a5f2ca3d 0%,#b5d7bd1c 42%,transparent 72%);filter:blur(42px)}
 
-/* Every present should feel like a keepsake, not a plain navigation button. */
 .gift{filter:drop-shadow(0 10px 12px #0008);transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s}
 .gift:hover{transform:translateY(-10px) scale(1.1);filter:drop-shadow(0 0 18px #ffe8b766)}
 .gift-box{width:58px;height:48px;filter:drop-shadow(0 9px 7px #0008)}
@@ -344,18 +319,8 @@
 .gift small{font-size:clamp(8px,.7vw,10px);letter-spacing:1.3px;text-shadow:0 2px 8px #07111d,0 0 10px #07111d}
 .gift i{font-size:clamp(7px,.58vw,9px);font-style:normal;color:#f8df9c;text-shadow:0 2px 7px #000}
 
-/* The keepsake contents are laid out like objects she can spend time with. */
 .modal-card{width:min(590px,100%);max-height:min(86svh,820px);overflow:auto;padding:clamp(26px,4vw,42px)}
 .modal-content{font-size:15px;line-height:1.8}
-.scrapbook-page{position:relative;min-height:255px;padding:28px 26px 32px;background:linear-gradient(135deg,#fffdf6,#f3ead8);border:1px solid #d9c8a6;box-shadow:inset 0 0 35px #a78d5820,0 8px 18px #273b3214;transform-origin:left center}
-.scrapbook-page:before{content:"";position:absolute;left:13px;top:0;bottom:0;border-left:1px dashed #c8b48f}
-.scrapbook-date,.letter-rule{font:9px "DM Mono",monospace;letter-spacing:2px;color:#8a7652}
-.scrapbook-stamp{position:absolute;right:24px;top:20px;color:#c79a55;font-size:23px}
-.scrapbook-page p{max-width:440px;margin:30px 0 20px;color:#46554e;font-family:Georgia,serif;font-size:16px;line-height:1.8}
-.scrapbook-note{padding-top:13px;border-top:1px solid #d9c8a6;color:#8a7652;font:italic 13px Georgia,serif}
-.page-number{position:absolute;right:18px;bottom:12px;color:#a18e6c;font:10px "DM Mono",monospace}
-.page-turn{animation:pageTurn .24s ease-in both}
-@keyframes pageTurn{to{opacity:0;transform:perspective(700px) rotateY(-75deg)}}
 .quiz-card{padding:4px 0 0}
 .quiz-question{font-family:Georgia,serif;font-size:20px;line-height:1.45;color:#243a3a;margin:0 0 20px}
 .quiz-answers{display:grid;gap:9px}
@@ -383,7 +348,93 @@
   .gift-lid{width:52px}
   .gift-ribbon{left:22px}
   .gift-bow{left:18px}
-  .scrapbook-page{padding:25px 20px 30px}
-  .scrapbook-page p,.letter-paper p{font-size:14px}
+  .letter-paper p{font-size:14px}
   .quiz-question{font-size:18px}
+}
+
+.intro-screen{background:radial-gradient(ellipse at 48% 52%,#103e4b 0%,#0b1c30 48%,#050c18 100%)}
+.intro-grid{position:absolute;inset:0;opacity:.34;pointer-events:none;background-image:linear-gradient(#66d8d51b 1px,transparent 1px),linear-gradient(90deg,#66d8d51b 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 8%,transparent 78%)}
+.intro-grid:after{content:"SECURE NODE 07  /  OPERATOR LINK ACTIVE";position:absolute;top:26px;left:30px;color:#7ce4d766;font:9px "DM Mono",monospace;letter-spacing:2px}
+.scanline{position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 3px,#a6f9f21c 4px,transparent 5px 7px);mix-blend-mode:screen}
+.dialogue-stage{width:min(1120px,96vw);min-height:520px;gap:clamp(14px,2.5vw,34px)}
+.speech{max-width:690px;min-height:260px;align-self:center;padding:clamp(22px,3vw,38px);border:1px solid #5ad9d4a8;border-radius:7px;background:linear-gradient(145deg,#0d2336f5,#0a1729f5);color:#d8f3f0;box-shadow:0 0 0 1px #6ee7df19,0 24px 80px #0009,0 0 45px #4be0d51a;backdrop-filter:blur(12px)}
+.speech:before{left:-14px;top:68px;border-width:10px 14px 10px 0;border-color:transparent #5ad9d4a8 transparent transparent}
+.speech:after{content:"";position:absolute;left:-12px;top:69px;border-width:9px 12px 9px 0;border-style:solid;border-color:transparent #0d2336 transparent transparent}
+.speech-top{display:flex;align-items:center;gap:9px;min-height:20px;padding-bottom:13px;border-bottom:1px solid #70e4dd28}
+.speaker-dot{width:7px;height:7px;border-radius:50%;background:#70eee0;box-shadow:0 0 12px #70eee0;animation:statusPulse 1.5s infinite}
+.speaker{font:700 10px "DM Mono",monospace;letter-spacing:2px;color:#85f4e7}
+.speaker-role{font:8px "DM Mono",monospace;letter-spacing:1px;color:#7299aa}
+.speech-live{margin-left:auto;color:#7de7d8;font:8px "DM Mono",monospace;letter-spacing:1.5px}
+.speech p{min-height:120px;margin:24px 0 18px;color:#e4f4f2;font:clamp(14px,1.25vw,18px)/1.8 "DM Mono",monospace;text-shadow:0 0 18px #5bd7d522}
+.speech-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #70e4dd28}
+.speech-hint{color:#648c9c;font:7px "DM Mono",monospace;letter-spacing:1px}
+.text-button{color:#83f2e5;font-weight:700;letter-spacing:1.5px}
+.text-button:hover{color:#fff;text-shadow:0 0 12px #70eee0}
+.speech[data-speaker="LEO"]{border-color:#e4bb78a8;box-shadow:0 0 0 1px #eac78319,0 24px 80px #0009,0 0 45px #e6bc6c16}
+.speech[data-speaker="LEO"]:before{left:auto;right:-14px;top:68px;border-width:10px 0 10px 14px;border-color:transparent transparent transparent #e4bb78a8}
+.speech[data-speaker="LEO"]:after{left:auto;right:-12px;top:69px;border-width:9px 0 9px 12px;border-color:transparent transparent transparent #0b1b2d}
+.speech[data-speaker="LEO"] .speaker-dot{background:#f3c77d;box-shadow:0 0 12px #f3c77d}
+.speech[data-speaker="LEO"] .speaker{color:#f3d29a}
+.speech[data-speaker="LEO"] .text-button{color:#f3d29a}
+.jarvis-speaking .hud-core{filter:drop-shadow(0 0 22px #58f1e9a8)}
+.leo-speaking .pixel-leo{filter:drop-shadow(0 0 16px #e5c27a55) drop-shadow(0 14px 18px #0008)}
+@keyframes statusPulse{50%{opacity:.35;transform:scale(.72)}}
+
+.gift{min-width:clamp(108px,10vw,150px)}
+.gift-date{font:7px "DM Mono",monospace!important;letter-spacing:1px;color:#b7d3d6!important;margin-top:1px!important}
+.gift-status{font:7px "DM Mono",monospace!important;letter-spacing:1px;color:#f2d79d!important;margin-top:1px!important}
+.gift.is-locked{opacity:.78}
+.gift.is-locked .gift-box{filter:drop-shadow(0 5px 6px #0008) saturate(.78)}
+.gift.is-available .gift-status{color:#9ff0d5!important;text-shadow:0 0 10px #7ce6c877}
+.gift.is-locked:hover{transform:translateY(-4px) scale(1.03)}
+.gift.opened .gift-status{color:#f4d89b!important}
+.gift-final.is-locked .gift-box{animation:goldenWait 3.4s ease-in-out infinite}
+.gift-final.is-locked .gift-lid{transform:none!important}
+
+.tree-layer{clip-path:polygon(50% 0,56% 12%,53% 12%,63% 27%,58% 27%,72% 44%,66% 44%,84% 65%,76% 65%,100% 100%,0 100%,24% 65%,16% 65%,34% 44%,28% 44%,42% 27%,37% 27%,47% 12%,44% 12%);}
+.tree-layer:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 15%,#b8f0cf20 31%,transparent 49%),linear-gradient(180deg,#8dd6a21a,transparent 40%,#031e1b35)}
+.tree-layer:after{opacity:.32;background:repeating-linear-gradient(118deg,transparent 0 7px,#b9e9c01c 8px 9px,transparent 10px 17px)}
+.l1{filter:brightness(1.12)}
+.l2{filter:brightness(1.05)}
+.l3{filter:brightness(1)}
+.l4{filter:brightness(.96)}
+.l5{filter:brightness(.9)}
+.tree-garland{border-bottom-width:3px;border-image:none;filter:drop-shadow(0 0 5px #ffe7a6) drop-shadow(0 0 11px #f8d88a77)}
+.lights{background-size:clamp(36px,4vw,58px) clamp(42px,4.5vw,66px),clamp(44px,4.8vw,68px) clamp(46px,5vw,72px),clamp(40px,4.5vw,64px) clamp(42px,4.7vw,68px),clamp(48px,5vw,72px) clamp(48px,5vw,72px),clamp(42px,4.6vw,66px) clamp(46px,4.8vw,70px);animation:twinkle 1.65s ease-in-out infinite alternate}
+.tree-glow{background:radial-gradient(ellipse,#b9f4d05a 0%,#8dc8a52b 38%,transparent 72%);filter:blur(52px)}
+
+.constellation-panel{padding:4px 0 0}
+.constellation-intro{margin:0 0 20px;color:#536a6c;font:14px/1.7 Georgia,serif}
+.memory-constellation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;position:relative;padding:12px 0 20px}
+.memory-constellation:before{content:"";position:absolute;left:12%;right:12%;top:33px;border-top:1px dashed #8daea5}
+.memory-node{position:relative;z-index:1;min-height:88px;padding:12px 7px;border:1px solid #c4d8d0;background:linear-gradient(145deg,#f9fff9,#e6f0e9);color:#315b58;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 6px 14px #213c3210;transition:transform .2s,border-color .2s,box-shadow .2s}
+.memory-node span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#285d59;color:#eaf8ed;font:9px "DM Mono",monospace;box-shadow:0 0 0 4px #d8e9dd}
+.memory-node b{font:10px "DM Mono",monospace;letter-spacing:.3px}
+.memory-node:hover,.memory-node.active{transform:translateY(-4px);border-color:#6d9c8a;box-shadow:0 10px 22px #315d4c22}
+.memory-node.active span{background:#b27b3d;box-shadow:0 0 0 4px #f0dfbd}
+.signal-detail{min-height:150px;padding:20px 22px;border:1px solid #d3dfd4;background:linear-gradient(140deg,#f7fbf4,#e9f1e9);box-shadow:inset 0 0 28px #789d7d10}
+.signal-overline{font:8px "DM Mono",monospace;letter-spacing:1.8px;color:#9b794b}
+.signal-detail h3{margin:10px 0 8px;color:#294c48;font:22px Georgia,serif}
+.signal-detail p{margin:0;color:#516963;font:14px/1.75 Georgia,serif}
+.locked-delivery{text-align:center;padding:14px 4px 4px}
+.locked-icon{font-size:34px;color:#bd9858;text-shadow:0 0 18px #d4b77766}
+.locked-delivery p{font:15px/1.7 Georgia,serif;color:#53675f}
+.locked-delivery .locked-date,.locked-countdown{font:9px "DM Mono",monospace;letter-spacing:1.3px;color:#9b794b}
+.christmas-reveal-note{padding:22px 24px;background:linear-gradient(145deg,#fffdf4,#f2eddf);border:1px solid #d8c9a8;color:#40554d;box-shadow:inset 0 0 35px #a78d5818}
+.christmas-reveal-note p{font:15px/1.9 Georgia,serif;margin:14px 0}
+.final-star{text-align:center;color:#c59a54;font-size:28px;text-shadow:0 0 16px #e2c17d}
+
+@media(max-width:700px){
+  .speech{min-height:235px;padding:18px 15px}
+  .speech p{min-height:115px;font-size:12px;line-height:1.75;margin:18px 0 14px}
+  .speech-hint{font-size:5px;letter-spacing:.5px}
+  .speaker-role{font-size:6px}
+  .gift-date,.gift-status{font-size:5px!important;letter-spacing:.4px}
+  .gift{min-width:74px;gap:4px}
+  .gift-one{left:1%;bottom:18%}.gift-two{left:17%;bottom:5%}.gift-three{right:17%;bottom:5%}.gift-final{right:1%;bottom:18%}
+  .memory-constellation{gap:5px}
+  .memory-node{min-height:78px;padding:8px 4px}
+  .memory-node b{font-size:8px}
+  .signal-detail{padding:16px}
+  .signal-detail h3{font-size:19px}
 }
